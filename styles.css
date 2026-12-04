@@ -47,7 +47,7 @@ input[type="text"]{
     float:right;
 }
 
-footer a {
+footer a, li a {
     color:#96320b;
 }
 
