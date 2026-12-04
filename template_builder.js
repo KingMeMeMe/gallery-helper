@@ -1,3 +1,5 @@
+let supportedFileExtensions = ['.png', '.jpeg', '.jpg', '.gif', '.pdf', '.mp4', '.mov'];
+
 function galleryGen() {
     let output = document.getElementById("gallery_highlight-content");
 
@@ -25,6 +27,11 @@ function galleryGen() {
         let id = name.substring(0,extensionPos)
 
         var extension = name.substring(extensionPos)
+
+        if (!supportedFileExtensions.includes(extension)){
+            continue;
+        }
+
         if ((thumb_extension != null) && (thumb_extension.trim().length != 0)) {
             extension = thumb_extension;
         }
@@ -58,6 +65,26 @@ function galleryGen() {
 
         galimgHTML += imgdiv;
     }
+
+    let externalSites = document.getElementById('external_links').value.split(/(\s+)/);
+    for (var i = 0; i < externalSites.length; i++){
+        if (externalSites[i].trim().length > 0) {
+           imgdiv = `
+
+            <div loading="lazy" 
+            class="galimg ${add_classes}" id="[LINK PLACEHOLDER ID]"
+            style="background-image: url('[LINK PLACEHOLDER BG URL]');"
+            onclick="callImage('${externalSites[i]}', this.id)"><div>
+                                <h2> [LINK PLACEHOLDER TITLE] </h2>
+                                <h5>  </h5>
+                                <p>   </p>
+                            </div>
+            </div>`
+
+            galimgHTML += imgdiv; 
+        }
+    }
+
 
     output.textContent = galimgHTML+'</div>';
 
@@ -185,7 +212,23 @@ function generateArray(){
     let output = document.getElementById("tag_highlight-content");
 
     var order = sortable.toArray();
-    var plaintextOrder = `<div id="gallery_tag_container">
+    var plaintextOrder = `
+<div id="image-view"  style="border:none;"> 
+    <div id="gal-btn-container">
+        <div id="prev-nxt-container">
+           <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
+        </div>
+        <div id="x-btn" onclick="removeimage()"> X </div>
+    </div>
+    <div id="alt-image-btn-container"></div>
+    <div id="image-view-info-container" style="bottom: -43vh;">
+        <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
+        <div id="image-view-info"></div>
+    </div>
+</div>    
+    
+    
+<div id="gallery_tag_container">
                 
     <div class="tag_group">
         <ul class="outergrouptag">

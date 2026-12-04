@@ -1,9 +1,10 @@
 // CODED BY KINGMEMEME/MONKEYKENG, 2026
 
 
-// "callImage" and "removeimage" code originally adapted from IMGENAME on neocities
+
+// "callImage" and "removeimage" code adapted from IMGENAME on neocities
 // https://imgename.neocities.org/guides/misc-guides#javascript
-// but then i did a whooooooooole lot lol
+// edits to make "callImage" work with blurbs and prev/next buttons
 
 const imageview = document.getElementById('image-view');
 const prevbtn = document.getElementById('prev-btn');
@@ -65,16 +66,16 @@ document.addEventListener("keydown", function(e) {
   
 })
 
-//loading animation
+//make loading animation disappear when loaded
+// "500" is time in milliseconds (roughly half a second), but you can change it 
 function loaded() {
   setTimeout(function() {document.getElementById('loader').style.display='none';}, 500)
   
 }
 
-//create image div for focus view
 function createImgDiv(filetyp, imgsrc, imgalt) {
     let imgdiv = null;
-    if ((filetyp == 'png') || (filetyp == 'jpg')) {
+    if ((filetyp == 'png') || (filetyp == 'jpg') || (filetyp == 'jpeg') || (filetyp == 'gif')) {
       imgdiv = document.createElement("img");
       imgdiv.setAttribute('onload', 'loaded();');
     }
@@ -106,12 +107,12 @@ function createImgDiv(filetyp, imgsrc, imgalt) {
     return imgdiv;
 }
 
-//switch currently focused image for new image
 function switchImage(newtyp, imgsrc, imgalt) {
   loader.style.display = 'flex';
 
   let elementRemoved = document.getElementById('displayed-image');
-  let currenttyp = elementRemoved.src.slice(-3);
+  let extensionpos = elementRemoved.src.lastIndexOf('.')+1
+  let currenttyp = elementRemoved.src.substring(extensionpos);
 
   if ((currenttyp < newtyp) || (currenttyp > newtyp)) {
     elementRemoved.parentNode.removeChild(elementRemoved);
@@ -125,7 +126,6 @@ function switchImage(newtyp, imgsrc, imgalt) {
 
 }
 
-//show alternate image
 function showAlt(newbtnid, imgsrc, imgalt) {
   let prevfocus = altimgbtncontainer.getElementsByClassName('img-selected')[0];
   prevfocus.classList.remove('img-selected');
@@ -133,10 +133,10 @@ function showAlt(newbtnid, imgsrc, imgalt) {
   let newfocus = document.getElementById(newbtnid);
   newfocus.classList.add('img-selected');
 
-  switchImage(imgsrc.slice(-3), imgsrc, imgalt);
+  let extensionpos = imgsrc.lastIndexOf('.')+1
+  switchImage(imgsrc.substring(extensionpos), imgsrc, imgalt);
 }
 
-//functionality for prev/next buttons when some images hidden based on tags
 function allHidden(imgid, prevnext) {
   if (prevnext == 'next') {
     var elems = document.querySelectorAll(`#${imgid} ~ .galimg`);
@@ -160,11 +160,10 @@ function allHidden(imgid, prevnext) {
   return true;
 }
 
-//generate info for alternate images
 function createAltImgs(currentimg, imgsrc, imgalt) {
   let altimgs = currentimg.getElementsByClassName('galimg_alt');
-
   if (altimgs.length > 0) {
+
     let origimgbtn = document.createElement('div');
     origimgbtn.classList.add('alt-img-btn', 'img-selected');
     origimgbtn.setAttribute('id', 'altimgbtn_main');
@@ -198,7 +197,6 @@ function createAltImgs(currentimg, imgsrc, imgalt) {
   }
 }
 
-//put selected image into focus view
 function callImage(imgsrc, imgid, imgalt) {
   document.getElementById('scroll_up_btn').style.display = 'none';
   
@@ -211,7 +209,8 @@ function callImage(imgsrc, imgid, imgalt) {
   let currentimg = document.getElementById(imgid);
 
   //set current image
-  imageview.appendChild(createImgDiv(imgsrc.slice(-3), imgsrc, imgalt));
+  let extensionpos = imgsrc.lastIndexOf('.')+1
+  imageview.appendChild(createImgDiv(imgsrc.substring(extensionpos), imgsrc, imgalt));
 
   //set current blurb
   infoblurb.innerHTML = currentimg.firstChild.innerHTML;
@@ -237,7 +236,6 @@ function callImage(imgsrc, imgid, imgalt) {
 
 }
 
-//exit focus view
 function removeimage() {
   if (currentimg_id == undefined) {
     return;
@@ -272,7 +270,10 @@ function removeimage() {
   window.history.replaceState( null, '', url);
 }
 
+
 //show info board
+// "43vh" is the height of the hidden info board in the basic included css
+// if you its height, you should change it here
 function toggleInfo() {
   if (infocontainer.style.bottom == "-43vh") {
     infocontainer.style.bottom = "0vh";
@@ -282,7 +283,7 @@ function toggleInfo() {
   }
 }
 
-//navigate to previous or next image
+//show prev or next img
 function prevnext(btn) {
   altimgbtncontainer.textContent = '';
 
@@ -332,7 +333,8 @@ function prevnext(btn) {
   let newimgsrc = onclick.split("callImage('")[1].split("'")[0];
   let newimgalt = goalimg.getAttribute('alt');
 
-  let newtyp = newimgsrc.slice(-3);
+  let extensionpos = newimgsrc.lastIndexOf('.')+1
+  let newtyp = newimgsrc.substring(extensionpos);
   switchImage(newtyp, newimgsrc, newimgalt);
 
   createAltImgs(document.getElementById(currentimg_id), newimgsrc, newimgalt);
@@ -347,7 +349,7 @@ function prevnext(btn) {
 
 }
 
-//show prev or next img
+//trigger show prev or next img
 imageview.addEventListener('click', function(el) {
   if (el.target.id == 'prev-btn') { prevnext('prev-btn');}
   if (el.target.id == 'next-btn') {prevnext('next-btn');}
@@ -362,6 +364,10 @@ function updateGal() {
   const tagsInclusive = selectedtags.includes('inclusive_toggle');
 
   var allcontent = document.getElementById('gallery_images_container').getElementsByClassName('galimg');
+
+  var blurbs = document.getElementsByClassName('theme_blurb');
+  for (var i = 0; i < blurbs.length; i ++) {blurbs[i].style.display = 'none';}
+
 
   //all tags selected, show everything
   if (selectedtags.includes('all_toggle')) {
@@ -422,6 +428,14 @@ function updateGal() {
     var wantedcontent = document.querySelectorAll(wantedcontenttags);
     for (var j = 0; j < wantedcontent.length; j ++) {
       wantedcontent[j].style.display = 'block';
+    }
+
+    //show associated theme blurbs if only theme tags are selected 
+    if (filters.themes.length > 0 & filters.cat.length == 0 & filters.softlang.length == 0) {
+      for (var j = 0; j < filters.themes.length; j++) {
+        var associatedblurb = document.getElementById("theme_blurb_".concat(filters.themes[j]));
+        associatedblurb.style.display = 'block';
+      }
     }
 
     

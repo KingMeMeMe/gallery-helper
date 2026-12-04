@@ -91,6 +91,7 @@
                     <form id="galimg_gen">
 
                     <h2 style="margin-bottom:-0.05em;">Gallery Entry HTML Generator</h2>
+                    <i style="font-size:smaller">Currently supports: png/jpg/gif, pdf, mp4/mov, external links </i>
                     <br>
                         <div style="display:flex; column-gap: 1em;">
                             <div>
@@ -103,7 +104,7 @@
                             </div>
                         </div>
     
-                        <h3 style="margin-bottom:0.5em; cursor: pointer;" onclick="if (document.getElementById('addOpt_closed').style.display === 'inline'){
+                        <h3 style="margin-bottom:-0.05em; cursor: pointer;" onclick="if (document.getElementById('addOpt_closed').style.display === 'inline'){
                                                             document.getElementById('additional_options').style.display='block'; 
                                                             document.getElementById('addOpt_closed').style.display='none';
                                                             document.getElementById('addOpt_opened').style.display='inline';}
@@ -113,8 +114,19 @@
                                                             document.getElementById('addOpt_opened').style.display='none';
                                                             }">
                         <span id="addOpt_closed" style="display:inline">&#9656;</span>
-                        <span id="addOpt_opened" style="display:none">&#9662;</span> Additional Options</h3>
+                        <span id="addOpt_opened" style="display:none">&#9662;</span> Additional Options </h3><i style="font-size:smaller;"> external site embeds here</i><br>
                         <div id="additional_options" style="display:none; background-color: rgba(232, 208, 191, 0.323); padding:0.5em;">
+                            <p style="margin-bottom:0;"><b><u>External Site Embeds</u></b></p>
+                            <div style="width:100%; display:table">
+                                <div>
+                                    <label for="external_links">Links:</label><br>
+                                    <input id="external_links" type="text" value="" style="width:95%;"><br>
+                                    <i style="font-size: smaller">Separate with spaces, no commas. Entries will be added to the end.</i>
+                                </div>
+                                
+                            </div>    
+
+
                             <p style="margin-bottom:0;"><b><u>Thumbnail Options</u></b></p>
                             <div style="display:flex; column-gap: 1em;">
                                 <div>
@@ -130,7 +142,8 @@
                                     <input id="thumb_extension" type="text" value=".png"> 
                                 </div>
                             </div>    
-                            <p style="margin-bottom: 0; margin-top: 0.5em;"><b><u>Flavor Options</u></b></p>
+                            
+                            <p style="margin-bottom: 0; margin-top: 1em;"><b><u>Flavor Options</u></b></p>
                             <div style="display:flex; column-gap: 1em;">
                                 <div>
                                     <label for="matches_flavortext">"No Matches" flavor text:</label><br>
@@ -153,14 +166,16 @@
                     <div>
                         <pre id="gallery_highlight"><code class="language-html" id="gallery_highlight-content"></code></pre>
                          <div style="margin-top:0.35em">
-                            <span id="copyBtn"
+                            <span class="copyBtn"
                             onclick="copyHTML('gallery_highlight-content')">&#10064; Copy HTML</span> &nbsp; &nbsp; &nbsp; 
                             <span 
-                            onclick="downloadHTML('gallery_highlight-content', 'downloadBtn')">
-                                <a id="downloadBtn"><b>&#8659;</b> Download HTML</a>
+                            onclick="downloadHTML('gallery_highlight-content', 'galdownload')">
+                                <a class="downloadBtn" id="galdownload"><b>&#8659;</b> Download HTML</a>
                             </span>
                         </div>
                     </div>
+
+                    
                 </div>
                 
                
@@ -218,11 +233,11 @@
                     <div >
                         <pre id="tag_highlight"><code class="language-html" id="tag_highlight-content"></code></pre>
                         <div style="margin-top:0.35em">
-                            <span id="copyBtn"
+                            <span class="copyBtn"
                             onclick="copyHTML('tag_highlight-content')">&#10064; Copy HTML</span> &nbsp; &nbsp; &nbsp; 
                             <span 
-                            onclick="downloadHTML('tag_highlight-content', 'downloadBtn')">
-                                <a id="downloadBtn"><b>&#8659;</b> Download HTML</a>
+                            onclick="downloadHTML('tag_highlight-content', 'tagdownload')">
+                                <a class="downloadBtn" id="tagdownload"><b>&#8659;</b> Download HTML</a>
                             </span>
                         </div>
                     </div>

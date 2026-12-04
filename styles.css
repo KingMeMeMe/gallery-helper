@@ -35,14 +35,18 @@ input[type="text"]{
 
 
 
-#downloadBtn {
+.downloadBtn{
     text-decoration: none;
 }
-#copyBtn:hover, #downloadBtn:hover, .delete:hover, a:hover {
+.downloadBtn:visited{
+    color:#361204;
+}
+.copyBtn:hover, .downloadBtn:hover, .delete:hover, a:hover {
     cursor: pointer;
     color:#9f281f;
     text-decoration: none;
 }
+
 .delete{
     float:right;
 }
@@ -50,8 +54,11 @@ input[type="text"]{
 footer a, li a {
     color:#96320b;
 }
+a:visited {
+    color:#be6d4d;
+}
 
-#gallery_highlight, #tag_highlight {
+#gallery_highlight, #tag_highlight, #gallery_focus_highlight {
     max-width: 35vw;
     min-height: 20vh;
     max-height: 45vh;
