@@ -1,21 +1,63 @@
+@font-face {
+    font-family: BubbleSans3d; 
+    src: url('static/BubbleSansX3D-gwL3Y.otf'); 
+  }
+@font-face {
+    font-family: BubbleSansLightBlur; 
+    src: url('static/BubbleSansXLightblur-9MRz2.otf'); 
+  }
+
 body {
     justify-content: center;
     background-color: rgb(255, 240, 224);
     color:#361204;
+
+    font-family:BubbleSansLightBlur;
+    font-size:smaller
 }
 div {
     border-style: solid;
     border-color: rgba(68, 21, 21, 0);
 }
 
-#copyBtn:hover, #downloadBtn:hover, .delete:hover {
+button, input::file-selector-button {
+    background-color:  rgba(223, 200, 185, 0.822);
+    border-color: rgba(168, 128, 100, 0.902);
     cursor: pointer;
-    color:#791b14;
+    font-family:BubbleSansLightBlur;
+}
+input[type="file"]{
+    font-family:BubbleSansLightBlur;
+}
+input[type="text"]{
+    font-family: Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;
+}
+
+
+
+#downloadBtn {
+    text-decoration: none;
+}
+#copyBtn:hover, #downloadBtn:hover, .delete:hover, a:hover {
+    cursor: pointer;
+    color:#9f281f;
     text-decoration: none;
 }
 .delete{
     float:right;
 }
+
+footer a {
+    color:#96320b;
+}
+
+#gallery_highlight, #tag_highlight {
+    max-width: 35vw;
+    min-height: 20vh;
+    max-height: 45vh;
+}
+
+
 
 .list-group-item  {
     background-color: rgba(231, 208, 192, 0.335);
@@ -48,7 +90,6 @@ div {
 .tagtag input {
     border-color:#60a901;
 }
-
 .handle {
     cursor: grab;
     font-weight: bold;
@@ -404,90 +445,6 @@ div {
     width: 100%;
     object-fit: contain;
 }
-
-
-#matching-elt-gal, .rss_header {
-    grid-area: matching-elt-gal;
-
-    border-width: 1.25em;
-    border-image:url("images/sign_rect_white_border.png") round;
-    border-image-slice: 30 fill;
-    display: flex;
-    gap: 0.5em;
-    color:#631711;
-
-    justify-items: center;
-    font-family: "Sedgwick Ave";
-  
-}
-#hanger_match_left, #hanger_match_right {
-    position: absolute;
-    height: 55%;
-    top:-2.5em;
-
-    filter: drop-shadow(3px -1px 1px #42312159);
-}
-#hanger_match_left {
-    left: 5%;
-}
-#hanger_match_right {
-    right:5%;
-}
-
-#matching-elt-gal  p {
-    align-self: center;
-}
-#arrayMessage {
-    padding: 0.6em 0.75em;
-    height: 1.25em;
-    align-self: center;
-
-    font-size: large;
-    color: rgb(250, 225,200);
-    text-align: center;
-    vertical-align: middle;
-
-    border-width: 1.5em;
-    border-image:url("images/stamp_border_small.png") round;
-    border-image-slice: 15 fill;
-}
-
-#theme_blurb_heritage-diaspora {
-    border-image:url("images/scroll_borders/green_big_combined.png");
-    border-width: 2em 3em;
-    border-image-repeat: round;
-    border-image-slice: 37 70 fill;
-   
-}
-#theme_blurb_gender {
-    border-image:url("images/scroll_borders/red_big_combined.png");
-    border-width: 2em 3em;
-    border-image-repeat: round;
-    border-image-slice: 37 70 fill;
-}
-#theme_blurb_cc {
-    border-image:url("images/scroll_borders/purple_big_combined.png");
-    border-width: 2em 3em;
-    border-image-repeat: round;
-    border-image-slice: 37 70 fill;
-}
-#theme_blurb_education {
-    border-image:url("images/scroll_borders/blue_big_combined.png");
-    border-width: 2em 3em;
-    border-image-repeat: round;
-    border-image-slice: 37 70 fill;
-}
-.theme_blurb {
-    display: none;
-    position: relative;
-
-    padding: 0.75em;
-    margin: 0.5em auto 0.5em -1.5em;
-    
-    filter: drop-shadow(3px 3px 1px #42312159);
-}
-
-
 
 
 #gallery_images_container {

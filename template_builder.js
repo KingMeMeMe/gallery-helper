@@ -1,5 +1,5 @@
 function galleryGen() {
-    let output = document.getElementById("gallery_output");
+    let output = document.getElementById("gallery_highlight-content");
 
     let prefix = document.getElementById("dir_prefix").value;
 
@@ -59,7 +59,9 @@ function galleryGen() {
         galimgHTML += imgdiv;
     }
 
-    output.value = galimgHTML+'</div>';
+    output.textContent = galimgHTML+'</div>';
+
+    Prism.highlightElement(output);
 }
 
 var uniqID = 3;
@@ -180,7 +182,7 @@ function generateArray(){
     var firstCat = true;
     var unclosedCat = false;
 
-    let output = document.getElementById("tag_output");
+    let output = document.getElementById("tag_highlight-content");
 
     var order = sortable.toArray();
     var plaintextOrder = `<div id="gallery_tag_container">
@@ -280,15 +282,16 @@ function generateArray(){
 
 </div>`
 
-    output.innerHTML = plaintextOrder;
+    output.textContent = plaintextOrder;
+    Prism.highlightElement(output);
 }
 
 function copyHTML(textarea) {
-    navigator.clipboard.writeText(document.getElementById(textarea).value);
+    navigator.clipboard.writeText(document.getElementById(textarea).textContent);
 }
 
 function downloadHTML(textarea, btn) {
-    var text = document.getElementById(textarea).value;
+    var text = document.getElementById(textarea).textContent;
     var HTMLfile = new Blob([text], {type: 'text/html'});
 
     window.URL = window.URL || window.webkitURL;

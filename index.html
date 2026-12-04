@@ -4,7 +4,9 @@
         <title>Gallery Helper</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
+
         <link href="styles.css" rel="stylesheet">
+        <link  href="prism.css" rel="stylesheet"> 
 
         <meta name="author" content="KingMeMeMe/MonkeyKeng"> 
 
@@ -61,19 +63,35 @@
     </div>
 
 
-    <body onload="tagInput()">
+    <body onload="tagInput()" class="line-numbers">
 
-        <div id="template_builder" style="width: 90%; margin:auto;">
-            <h1>MonkeyKeng's Gallery Framework</h1>
+        <div id="template_builder" style="width: 95%; margin:auto;">
+            <div style="background-color: rgba(232, 208, 191, 0.533); border-color:  rgba(187, 151, 125, 0.822);
+             padding:1em 2em; 
+            display: flex; column-gap: 3.5em; margin:auto -1em;">
+                <h1 style="font-family:BubbleSans3d; width:max-content">MonkeyKeng's Gallery Framework</h1>
+                
+            </div>
             <p>This is a free-to-use gallery framework for static sites! <br> 
-                The script that runs the gallery is a single Javascript file, and blah blah blah   </p>
+                The script that runs the gallery is a single Javascript file, and the script that runs the tagging system runs on a few lines of Jquery. <br>
+            </p>
+            <ul>
+                <li><a href="galleryhelper.js">galleryhelper.js</a> - recommended to be placed before end of "body," after main content</li>
+                <li><a href="taghelper.js">taghelper.js</a> - recommended to be placed in "head"</li>
+            </ul>
+
+
+            <p> Generate the corresponding HTML using this browser tool. It runs locally, so your files never leave your device.</p>
+
 
             <hr style="border-top: 3px dashed #6c2d1525; border-bottom:none;">
             <div id="entry_generator">
-                <h2 style="margin-bottom:-0.05em;">Gallery Entry HTML Generator</h2>
 
                 <div style="display:grid; grid-template-columns: 1.75fr 1.5fr; column-gap: 1em;">
                     <form id="galimg_gen">
+
+                    <h2 style="margin-bottom:-0.05em;">Gallery Entry HTML Generator</h2>
+                    <br>
                         <div style="display:flex; column-gap: 1em;">
                             <div>
                                 <label for="dir_prefix">Directory prefix:</label><br>
@@ -97,7 +115,7 @@
                         <span id="addOpt_closed" style="display:inline">&#9656;</span>
                         <span id="addOpt_opened" style="display:none">&#9662;</span> Additional Options</h3>
                         <div id="additional_options" style="display:none; background-color: rgba(232, 208, 191, 0.323); padding:0.5em;">
-                            <p style="margin-bottom:0;"><b>Thumbnail Options</b></p>
+                            <p style="margin-bottom:0;"><b><u>Thumbnail Options</u></b></p>
                             <div style="display:flex; column-gap: 1em;">
                                 <div>
                                     <label for="thumb_prefix">Alt thumbnail directory:</label><br>
@@ -112,7 +130,7 @@
                                     <input id="thumb_extension" type="text" value=".png"> 
                                 </div>
                             </div>    
-                            <p style="margin-bottom: 0; margin-top: 0.5em;"><b>Flavor Options</b></p>
+                            <p style="margin-bottom: 0; margin-top: 0.5em;"><b><u>Flavor Options</u></b></p>
                             <div style="display:flex; column-gap: 1em;">
                                 <div>
                                     <label for="matches_flavortext">"No Matches" flavor text:</label><br>
@@ -121,6 +139,8 @@
                                 <div>
                                     <label for="additional_classes">Default additional classes:</label><br>
                                     <input id="additional_classes" type="text"> 
+                                    <br>
+                                    <i style="font-size:smaller">Separate with spaces, no commas</i>
                                 </div>
                             </div> 
                             
@@ -130,13 +150,13 @@
                         <button type="button" onclick="galleryGen()">Generate</button><br>
                     </form>
 
-                    <div >
-                        <textarea id="gallery_output" style="width:100%; min-height: 100%;"></textarea>
-                        <div style="margin-top:0.35em">
+                    <div>
+                        <pre id="gallery_highlight"><code class="language-html" id="gallery_highlight-content"></code></pre>
+                         <div style="margin-top:0.35em">
                             <span id="copyBtn"
-                            onclick="copyHTML('gallery_output')">&#10064; Copy HTML</span> &nbsp; &nbsp; &nbsp; 
+                            onclick="copyHTML('gallery_highlight-content')">&#10064; Copy HTML</span> &nbsp; &nbsp; &nbsp; 
                             <span 
-                            onclick="downloadHTML('gallery_output', 'downloadBtn')">
+                            onclick="downloadHTML('gallery_highlight-content', 'downloadBtn')">
                                 <a id="downloadBtn"><b>&#8659;</b> Download HTML</a>
                             </span>
                         </div>
@@ -150,10 +170,14 @@
 
             <div id="tag_generator">
                 <hr style="border-top: 3px dashed #6c2d1525; border-bottom:none;">
-                <h2 style="margin-bottom:-0.05em;">Tagging System HTML Generator</h2>
-
+                
                 <div style="display:grid; grid-template-columns: 1.75fr 1.5fr; column-gap: 1em;">
                     <div id="tag_gen">
+                        <h2 style="margin-bottom:-0.05em;">Tagging System HTML Generator</h2>
+                        <i style="font-size:smaller">A max depth of 2 is currently supported</i>
+                        <br>
+                        <br>
+
                         <div id="tag_list" style="display:flex; flex-direction:column; row-gap:0.5em; width: 97.5%; background-color: rgba(232, 208, 191, 0.323); padding:0.5em;">
                             <div class="list-group-item tagcategory" id="0">
                                 <span class="handle">&#8597;&#10240; </span>
@@ -192,12 +216,12 @@
                     </div>
 
                     <div >
-                        <textarea id="tag_output" style="width:100%; min-height: 100%;"></textarea>
+                        <pre id="tag_highlight"><code class="language-html" id="tag_highlight-content"></code></pre>
                         <div style="margin-top:0.35em">
                             <span id="copyBtn"
-                            onclick="copyHTML('tag_output')">&#10064; Copy HTML</span> &nbsp; &nbsp; &nbsp; 
+                            onclick="copyHTML('tag_highlight-content')">&#10064; Copy HTML</span> &nbsp; &nbsp; &nbsp; 
                             <span 
-                            onclick="downloadHTML('tag_output', 'downloadBtn')">
+                            onclick="downloadHTML('tag_highlight-content', 'downloadBtn')">
                                 <a id="downloadBtn"><b>&#8659;</b> Download HTML</a>
                             </span>
                         </div>
@@ -205,135 +229,56 @@
                 </div>
 
             </div>
-            
+
+            <br>
+            <hr style="border-top: 3px dashed #6c2d1525; border-bottom:none;">
+            <br>
+            <h2 style="text-align:center">Live preview feature planned for the future!</h2>
+            <br>
 
         </div>
  
         <div class="gallery_demo" style="display:none">
 
             <div id="gallery_images_container">
-                <p id="no_tags_txt" style="display:none;">Must've been the wind... Select some tags to see more!</p>
-
-                <div loading="lazy" tabindex="0"
-                class="galimg" id="demo1"
-                style="background-image: url('static/images/gallery/thumbnails/starchart_thumb.png');"
-                onclick="callImage('static/images/writeup_images/ruyibag_embroidery.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                    <h2> Embroidered Song Dynasty Star Chart </h2>
-                                    <h5> May 2026 </h5>
-                                    <p>   writeup to come  </p>
-                                </div>
-
-                        <!-- <div class="galstamp">
-                            <img src="static/images/write-up_stamp.png" alt="Entry includes a write-up">
-                        </div> -->
-                </div>
+                
     
             </div>
             
 
             <div id="gallery_tag_container">
-                
-                <div class="tag_group">
-                    <ul class="outergrouptag">
-                        <li>
-                            <input type="checkbox" tabindex="3" 
-                            checked id="all_toggle" name="All works" class="maincheck" />
-                            <label for="all_toggle" >SHOW ALL</label>
-                        </li>
-                        <li>
-                            <input type="checkbox" tabindex="3" 
-                            checked id="inclusive_toggle" name="Inclusive tags" class="maincheck"  />
-                            <label for="inclusive_toggle" > Inclusive tags</label>
-                        </li>
-                    </ul>
-                </div>
-
-                <hr style="color:#5d3302; margin-top:-0.5em; border: none; border-top: dotted;">
-
-                <div class="tag_group">
-                    <h3>Character Affiliation</h3>
-
-                        <ul class="outergrouptag">
-                            <li class="groupcheck">
-                                <input type="checkbox" tabindex="3" 
-                                checked id="affiliation_xyj" name="Journey to the West" class="maincheck" />
-                                <label for="affiliation_xyj">Journey to the West</label>
-                                <ul class="innergrouptag">
-                                    <li>
-                                        <input type="checkbox" tabindex="3" 
-                                        checked id="affiliation_xyj-yao" name="Yao">
-                                        <label for="affiliation_xyj-yao">Yao</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" tabindex="3" 
-                                        checked id="affiliation_xyj-heaven" name="Heaven">
-                                        <label for="affiliation_xyj-heaven">Heaven</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" tabindex="3" 
-                                        checked id="affiliation_xyj-other" name="Other">
-                                        <label for="affiliation_xyj-other">Other</label>
-                                    </li>
-                                </ul>   
-                            </li>
-                        
-                            <li>
-                                <input type="checkbox" tabindex="3" 
-                                checked id="affiliation_fengshen" name="Investiture of the Gods" />
-                                <label for="affiliation_fengshen">Investiture of the Gods</label>
-                            </li>
-                        
-                        </ul>
-
-                </div>
-
-
-                <div class="tag_group">
-                    <h3>Drawing Software</h3>
-
-                    <ul class="outergrouptag">
-                        <li>
-                            <input type="checkbox" tabindex="3" 
-                            checked id="software_krita" name="Krita" />
-                            <label for="software_krita">Krita</label>
-                        </li>
-
-                        <li>
-                            <input type="checkbox" tabindex="3" 
-                            checked id="software_inkscape" name="Inkscape" />
-                            <label for="software_inkscape">Inkscape</label>
-                        </li>
-
-                        <li>
-                            <input type="checkbox" tabindex="3" 
-                            checked id="software_live2d" name="Live2D" />
-                            <label for="software_live2d">Live2D</label>
-                        </li>
-
-                    </ul>
-                </div>
-
-
-
-                <div class="tag_group">
-                    <h3>Misc</h3>
-                    <ul class="outergrouptag">
-                        <li>
-                            <input type="checkbox" tabindex="3" 
-                            checked id="misc_writeup" name="Writeup Available" />
-                            <label for="misc_writeup">Write-up Available</label> 
-                        </li>
-                    </ul>
-                </div> 
-
+               
             </div>
 
 
 
         </div>
+
+
+        <footer style="background-color: rgba(232, 208, 191, 0.323); padding:1em 2em; 
+                        display: flex; column-gap: 3.5em; margin:auto -1em;">
+            <p>Coded by MonkeyKeng/KingMemeMe 
+                <br>
+                Free to use under <a href="https://opensource.org/licenses/MIT" rel="external">MIT license</a>
+                <br>
+                Credit and Link Appreciated 
+                <br>
+                Bugs can be reported at <a href="https://github.com/KingMeMeMe/gallery-helper/issues" rel="external">the Github page!</a></p>
+            <p>
+                Syntax highlighting done through <a href="https://prismjs.com" rel="external">the "Prism" Javascript library</a>
+                <br>
+                Draggable lists done through <a href="https://sortablejs.github.io/Sortable/" rel="external">the "SortableJS" Javascript library</a>
+                <br>
+                Font is <a href="https://www.fontspace.com/bubble-sans-x-font-f159983" rel="external">"Bubble Sans X" by Abay Emes</a>, discovered through <a href="https://kizolf.nekoweb.org/fonts.html" rel="external">Kizolf's Font Center</a>
+            </p>
+        </footer>
  
     <script src="gallery.js"></script>   
-    <script src="template_builder.js"></script>   
+    <script src="template_builder.js"></script> 
+
+
+    <script src="prism.js"></script>
+
     </body>
 
 </html>

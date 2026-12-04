@@ -1,6 +1,9 @@
+// CODED BY KINGMEMEME/MONKEYKENG, 2026
 
-// "callImage" and "removeimage" code adapted from IMGENAME on neocities
+
+// "callImage" and "removeimage" code originally adapted from IMGENAME on neocities
 // https://imgename.neocities.org/guides/misc-guides#javascript
+// but then i did a whooooooooole lot lol
 
 const imageview = document.getElementById('image-view');
 const prevbtn = document.getElementById('prev-btn');
