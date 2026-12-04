@@ -48,19 +48,6 @@
     </head> 
 
 
-    <div id="image-view"  style="border:none;"> 
-        <div id="gal-btn-container">
-            <div id="prev-nxt-container">
-               <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
-            </div>
-            <div id="x-btn" onclick="removeimage()"> X </div>
-        </div>
-        <div id="alt-image-btn-container"></div>
-        <div id="image-view-info-container" style="bottom: -43vh;">
-            <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
-            <div id="image-view-info"></div>
-        </div>
-    </div>
 
 
     <body onload="tagInput()" class="line-numbers">
@@ -68,20 +55,42 @@
         <div id="template_builder" style="width: 95%; margin:auto;">
             <div style="background-color: rgba(232, 208, 191, 0.533); border-color:  rgba(187, 151, 125, 0.822);
              padding:1em 2em; 
-            display: flex; column-gap: 3.5em; margin:auto -1em;">
+            display: flex; column-gap: 5em; margin:auto -1em;">
                 <h1 style="font-family:BubbleSans3d; width:max-content">MonkeyKeng's Gallery Framework</h1>
+                <div>
+                    <ul>
+                        <li>Sortable by one or more tags (exclusive or inclusive)</li>
+                        <li>Multiple file types supported</li>
+                        <li>Able to link to specific entries or specific tags</li>
+                        <li>Navigable by keyboard and alt text supported*</li>
+                        <li>Click to Display includes:
+                            <uL>
+                                <li>Description support for each entry</li>
+                                <li>Multiple image support for a single entry</li>
+                                <li>Prev/Next navigation</li>
+                            </uL>
+                        </li>
+                        <li>Creates and removes elements as needed on the fly so lightweight hopefully?</li>
+                    </ul>
+
+                    <i style="font-size:smaller; padding-left:2em">*To the best of my ability! Please let me know if I overlooked anything.</i>
+                </div>
                 
             </div>
             <p>This is a free-to-use gallery framework for static sites! <br> 
-                The script that runs the gallery is a single Javascript file, and the script that runs the tagging system runs on a few lines of Jquery. <br>
+                The script that runs the gallery is a single Javascript file, and the script that runs the tagging system is a few lines of Jquery. <br>
             </p>
             <ul>
-                <li><a href="galleryhelper.js">galleryhelper.js</a> - recommended to be placed before end of "body," after main content</li>
-                <li><a href="taghelper.js">taghelper.js</a> - recommended to be placed in "head"</li>
+                <li><a href="galleryhelper.js" target="_blank">galleryhelper.js</a> - recommended to be placed before end of "body," after main content</li>
+                <li><a href="taghelper.js" target="_blank">taghelper.js</a> - recommended to be placed inline in "head"</li>
             </ul>
 
 
-            <p> Generate the corresponding HTML using this browser tool. It runs locally, so your files never leave your device.</p>
+            <p> Generate the corresponding HTML using this browser tool. It runs locally, so your files never leave your device.
+                <br>
+
+            <i style="font-size:smaller">Note: Only HTML is generated. This tool will not automatically create thumbnails for you. It only autopopulates to ease up on manually adding in the urls later.</i>
+            </p>
 
 
             <hr style="border-top: 3px dashed #6c2d1525; border-bottom:none;">
@@ -115,8 +124,8 @@
                                                             }">
                         <span id="addOpt_closed" style="display:inline">&#9656;</span>
                         <span id="addOpt_opened" style="display:none">&#9662;</span> Additional Options </h3><i style="font-size:smaller;"> external site embeds here</i><br>
-                        <div id="additional_options" style="display:none; background-color: rgba(232, 208, 191, 0.323); padding:0.5em;">
-                            <p style="margin-bottom:0;"><b><u>External Site Embeds</u></b></p>
+                        <div id="additional_options" style="display:none; background-color: rgba(232, 208, 191, 0.323); padding:0.5em; margin-top:0.5em;">
+                            <p style="margin-bottom:0; margin-top:0;"><b><u>External Site Embeds</u></b></p>
                             <div style="width:100%; display:table">
                                 <div>
                                     <label for="external_links">Links:</label><br>
@@ -140,6 +149,8 @@
                                 <div>
                                     <label for="thumb_extension">Default thumbnail file-type:</label><br>
                                     <input id="thumb_extension" type="text" value=".png"> 
+                                    <br>
+                                    <i style="font-size:smaller">If empty, defaults to file-type of entry</i>
                                 </div>
                             </div>    
                             
@@ -274,17 +285,17 @@
                         display: flex; column-gap: 3.5em; margin:auto -1em;">
             <p>Coded by MonkeyKeng/KingMemeMe 
                 <br>
-                Free to use under <a href="https://opensource.org/licenses/MIT" rel="external">MIT license</a>
+                Free to use under <a href="https://opensource.org/licenses/MIT" rel="external" target="_blank">MIT license</a>
                 <br>
                 Credit and Link Appreciated 
                 <br>
-                Bugs can be reported at <a href="https://github.com/KingMeMeMe/gallery-helper/issues" rel="external">the Github page!</a></p>
+                Bugs can be reported at <a href="https://github.com/KingMeMeMe/gallery-helper/issues" rel="external" target="_blank">the Github page!</a></p>
             <p>
-                Syntax highlighting done through <a href="https://prismjs.com" rel="external">the "Prism" Javascript library</a>
+                Syntax highlighting done through <a href="https://prismjs.com" rel="external" target="_blank">the "Prism" Javascript library</a>
                 <br>
-                Draggable lists done through <a href="https://sortablejs.github.io/Sortable/" rel="external">the "SortableJS" Javascript library</a>
+                Draggable lists done through <a href="https://sortablejs.github.io/Sortable/" rel="external" target="_blank">the "SortableJS" Javascript library</a>
                 <br>
-                Font is <a href="https://www.fontspace.com/bubble-sans-x-font-f159983" rel="external">"Bubble Sans X" by Abay Emes</a>, discovered through <a href="https://kizolf.nekoweb.org/fonts.html" rel="external">Kizolf's Font Center</a>
+                Font is <a href="https://www.fontspace.com/bubble-sans-x-font-f159983" rel="external" target="_blank">"Bubble Sans X" by Abay Emes</a>, discovered through <a href="https://kizolf.nekoweb.org/fonts.html" rel="external">Kizolf's Font Center</a>
             </p>
         </footer>
  

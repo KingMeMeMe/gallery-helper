@@ -1,0 +1,443 @@
+#gallery_container {
+    display:grid;
+    grid-template-areas: "gallery_container gallery_tags";
+    grid-template-columns: 2.5fr 1fr;
+    column-gap: 10px;
+
+    margin: auto;
+    padding: 1em;
+
+    width: 75vw;
+    height: 70vh;
+
+    border-color: rgb(198, 163, 140);
+    border-width: 0.5em;
+    border-radius: 0.25em;
+
+    background-color: rgb(255, 237, 217);
+
+    color:#4d2005;
+}
+
+#image-view,  #help_container {
+    border: none;
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    height: 100vh;
+    width: 100vw;
+    z-index: 2;
+    background-color: #040404d5;
+    justify-content: center;
+    
+}
+#help_container {
+    display: none;
+}
+
+#gal-btn-container, #alt-image-btn-container {
+    border: none;
+    position: fixed;
+
+    top: 1em;
+
+    display: flex;
+}
+#gal-btn-container {
+    right: 1em;
+    column-gap: 1.5em;
+}
+#alt-image-btn-container {
+    left: 1em;
+    column-gap: 0.1em;
+}
+#prev-nxt-container {
+    border: none;
+    display: flex;
+}
+#prev-btn, #next-btn, #x-btn, #image-view-info-btn, #scroll_up_btn, #help_x, .alt-img-btn, .notif {
+    z-index: 5;
+
+    padding: 0.25em;
+
+    font-size: large;
+    color: rgb(250, 225,200);
+    text-align: center;
+    vertical-align: middle;
+
+    border-width: 1em;
+    border-image:url("images/stamp_border_small.png") repeat;
+    border-image-slice: 15 fill;
+
+    filter: drop-shadow(5px 6px 0px #1e0b0fba);
+
+    -moz-user-select: -moz-none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    pointer-events: auto;
+    cursor: pointer;
+
+    font-family: "Sedgwick Ave";
+
+}
+#prev-btn:hover, #next-btn:hover, #x-btn:hover, #image-view-info-btn:hover, #scroll_up_btn:hover, #help_x:hover, .alt-img-btn:hover {
+    color: rgba(250, 225, 200, 0.522);
+}
+#scroll_up_btn, .notif{
+    filter: drop-shadow(3px 3px 1px #42312184);
+}
+#scroll_up_btn {
+    display: none;
+    position: fixed;
+
+    bottom: 0.25em;
+    right: 0.25em;
+    z-index: 1;
+
+}
+
+.img-selected {
+    color: #420703 !important;
+    pointer-events: none !important;
+}
+
+
+
+#help_div {
+    display: grid;
+    grid-template-areas: 
+    "help_notes help_notes"
+    "stamps_key keyboard_shortcuts";
+    align-items: start;
+
+    border-width: 1.25em;
+    border-image:url("images/sign_rect_white_border.png") round;
+    border-image-slice: 30 fill;
+
+    z-index: 10;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+
+    height: fit-content;
+    width: 60vw;
+    padding: 1em;
+
+    filter: drop-shadow(5px 6px 0px #1e0b0fba);
+
+}
+#help_div_text {
+    grid-area: help_notes;
+    border: none;
+    color: rgb(60,50,50);
+    width: 95%;
+}
+#help_div_text li {
+    padding: 0.25em;
+}
+
+#help_x{
+    height: 1em;
+    width: 1em;
+    position: fixed;
+    right: 0;
+    top: 0;
+}
+
+.help_tbl {
+    border-collapse: collapse;
+    width:95%;
+    height: 100%;
+    align-self: center;
+}
+.help_tbl th {
+    background-color: #81241d;
+    color: #ffe1c9;
+    align-content: center;
+}
+.help_tbl td {
+    text-align: center;
+}
+
+.help_tbl tr, .help_tbl tr{
+    border-spacing: 1.5em;
+    padding: 1.5em;
+    background-color: #e7c6ab;
+     color: rgb(60,50,50);
+}
+.help_tbl tr:nth-child(even){
+    background-color: #eed0b8;}
+.help_tbl img {
+    height: 2em;
+    width: 2em;
+}
+
+
+
+
+#displayed-image {
+    max-height: 100vh;
+    max-width: 100vw;
+    object-fit: contain;
+    align-self: center;
+    caret-color: rgba(0, 0, 0, 0);
+    border: none;
+} 
+
+#image-view-info-container {
+    border: none;
+    display: block;
+
+    position: fixed;
+
+    height: 50vh;
+    width: 35vw;
+
+    right:5.75em;
+    will-change: bottom;
+    transition: bottom ease 1s;
+
+}
+#image-view-info-btn {
+    height: 3.25em;
+    width: fit-content;
+
+    position: absolute;
+    right:-1.75em;
+    z-index: 3;
+}
+#image-view-info {
+    border-width: 1.25em;
+    border-image:url("images/sign_rect_white_border.png") round;
+    border-image-slice: 30 fill;
+    position: absolute;
+
+    filter: drop-shadow(5px 6px 0px #1e0b0fba);
+
+    height: 70%;
+    width: 100%;
+
+    top: 3.5em;
+
+    padding: 1em;
+    
+    overflow: scroll;
+    z-index:5;
+}
+#image-view-info p {
+    font-family: 'Montserrat'
+}
+
+
+#loader {
+  border: 16px solid rgb(250, 225,200);
+  border-top: 16px solid rgb(132, 32, 23);
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  animation: spin 2s linear infinite;
+
+  position: fixed;
+  display: flex;
+  left: 50%; 
+  top:50%;
+  transform: translate(-50%, -50%);
+  margin-left: -50px;
+  margin-top: -50px;
+  z-index: -1;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
+
+
+
+
+
+
+
+.tag_group li {
+    list-style-type: none;
+    margin: 0;
+    padding: 0 0.1em;
+}
+.tag_group input {
+    cursor: pointer;
+    color: rgb(255, 242, 230);
+    accent-color: rgb(198, 163, 140);
+}
+.outergrouptag {
+    list-style-position: inside;
+    margin-left: -2.5em;
+    margin-top: -0.5em;
+  }
+.innergrouptag {
+    list-style-position: inside;
+    margin-left: -1.25em;
+}
+
+#sort_button:hover{
+    animation: 1s ease-in-out squashie forwards;
+}
+
+
+.gallery_container {
+    grid-area: gallery_container;
+    border: none;
+}
+
+.header_holder {
+    margin: 0.5em;
+    display: grid;
+    grid-template-areas: "back-button-gal help-button-gal matching-elt-gal space";
+    grid-template-columns: 0.5fr 0.35fr 2fr 3.5fr;
+    column-gap: 0.5em;
+    margin-bottom: 0.5em;
+    border: none;
+
+    filter: drop-shadow(3px 3px 1px #42312159);
+}
+
+#back_button_container{
+     grid-area: back-button-gal;
+}
+
+#back_button {
+    border-width: 0.75em 1em;
+    border-image:url("images/sign_rect_tan_border.png") round;
+    border-image-slice: 18 25 fill;
+    height:73.5%;
+}
+#hanger_gal_back {
+    position: absolute;
+    height: 42.5%;
+    top: -1.9em;
+    left:35%;
+
+    filter: drop-shadow(3px -1px 1px #42312159);
+}
+
+#help_button {
+    grid-area: help-button-gal;
+    border-width: 0.75em 1em;
+    border-image:url("images/sign_rect_tan_border.png") round;
+    border-image-slice: 18 25 fill;
+    cursor:pointer;
+}
+#hanger_gal_help {
+    position: absolute;
+    height: 42.5%;
+    top: -1.9em;
+    left:26%;
+
+    filter: drop-shadow(3px -1px 1px #42312159);
+}
+.question_mark {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+
+#gallery_images_container {
+    border-width: 1em;
+    border-image: url("images/pale_brown_border.png");
+    border-image-repeat: repeat round;
+    border-image-slice: 30 fill;
+
+    margin: 1em 1em;
+
+    display:grid;
+    align-content: start;
+    justify-items: center;
+    column-gap: 1.75rem;
+    row-gap: 1.75em;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+
+
+    filter: drop-shadow(3px 3px 3px #42312159);
+
+    min-height: 95vh;
+
+}
+
+.galimg {
+    display: inline-block;
+    border-width: 1em 0.65em;
+    border-image-slice: 33.495 20 33 22;
+    border-image-repeat: round stretch;
+
+    width: 11vw;
+    height: 10.5vw;
+
+    transform-origin: center top;
+    will-change: transform, width, height;
+    transition: width 0.1s, height 0.1s, filter 0.25s;
+
+    filter: drop-shadow(3px 3px 2px #60312168);
+
+    
+    background-clip: padding-box;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+}
+.galimg > h2, .galimg > h5, .galimg > p {
+    margin: 0.75em 0.5em;
+}
+.galimg:hover, .galimg:focus {
+    width: 11.75vw;
+    height: 13vw;
+
+    transform-origin: center top;
+    will-change:transform, width, height;
+    transition: width 0.5s, height 0.5s, filter 0.65s;
+
+    filter: drop-shadow(3px 5px 2.5px #60272179);
+
+    cursor:pointer;
+
+}
+
+.galdesc, .galimg_alt {
+    display: none;
+}
+
+.galstamp {
+    border: none;
+    display: flex;
+
+    height: 1.5em;
+
+    gap: 0.25em;
+
+    position: absolute;
+    right: 0.35em;
+    bottom: 0.35em;
+
+    will-change: opacity;
+    transition: opacity 0.5s;
+}
+.galimg:hover .galstamp, .galimg:focus .galstamp {
+    opacity:35%;
+}
+
+.cat_writ {
+    text-overflow: ellipsis;
+    
+    background: rgb(251, 238, 225); 
+    background-clip: content-box; 
+    color: rgb(66, 49, 49); 
+    overflow: hidden;
+}

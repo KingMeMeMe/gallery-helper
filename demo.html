@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>Gallery Helper</title>
+        <title>Gallery Helper Demo</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
-        <link href="styles.css" rel="stylesheet">
+        <link href="basic-gallerytag.css" rel="stylesheet">
 
         <meta name="author" content="KingMeMeMe/MonkeyKeng"> 
 
@@ -46,35 +46,70 @@
     </head> 
 
 
-    <div id="image-view"  style="border:none;"> 
-        <div id="gal-btn-container">
-            <div id="prev-nxt-container">
-               <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
-            </div>
-            <div id="x-btn" onclick="removeimage()"> X </div>
-        </div>
-        <div id="alt-image-btn-container"></div>
-        <div id="image-view-info-container" style="bottom: -43vh;">
-            <div id="image-view-info-btn" onclick="toggleInfo()">Details</div>
-            <div id="image-view-info"></div>
-        </div>
-    </div>
-
-
     <body onload="tagInput()">
  
-        <div class="gallery_demo">
-
-            <div id="gallery_images_container">
-                <p id="no_tags_txt" style="display:none;">Must've been the wind... Select some tags to see more!</p>
-
-                <!-- add galimgs -->
-    
+        <div id="image-view"  style="border:none;"> 
+            <div id="gal-btn-container">
+                <div id="prev-nxt-container">
+                   <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
+                </div>
+                <div id="x-btn" onclick="removeimage()"> X </div>
             </div>
+            <div id="alt-image-btn-container"></div>
+            <div id="image-view-info-container" style="bottom: -43vh;">
+                <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
+                <div id="image-view-info"></div>
+            </div>
+        </div>   
+        
+        <div id="gallery_container">
+            <div id="gallery_images_container">
+                <p id="no_tags_txt" style="display:none;">No matching entries!</p>
             
-
-            <div id="gallery_tag_container">
+                    <div loading="lazy" 
+                    class="galimg " id="burning"
+                    style="background-image: url('static/thumbnails/burning_thumb.png');"
+                    onclick="callImage('static/gallery/test_thumbs/burning.png', this.id)"><div>
+                                        <h2> burning </h2>
+                                        <h5>  </h5>
+                                        <p>   </p>
+                                    </div>
+                    </div>
+            
+                    <div loading="lazy" 
+                    class="galimg " id="gonehome"
+                    style="background-image: url('static/thumbnails/gonehome_thumb.png');"
+                    onclick="callImage('static/gallery/test_thumbs/gonehome.png', this.id)"><div>
+                                        <h2> gonehome </h2>
+                                        <h5>  </h5>
+                                        <p>   </p>
+                                    </div>
+                    </div>
+            
+                    <div loading="lazy" 
+                    class="galimg " id="dressingroom"
+                    style="background-image: url('static/thumbnails/dressingroom_thumb.png');"
+                    onclick="callImage('static/gallery/test_thumbs/dressingroom.png', this.id)"><div>
+                                        <h2> dressingroom </h2>
+                                        <h5>  </h5>
+                                        <p>   </p>
+                                    </div>
+                    </div>
+            
+                    <div loading="lazy" 
+                    class="galimg " id="favoritefruit"
+                    style="background-image: url('static/thumbnails/favoritefruit_thumb.png');"
+                    onclick="callImage('static/gallery/test_thumbs/favoritefruit.png', this.id)"><div>
+                                        <h2> favoritefruit </h2>
+                                        <h5>  </h5>
+                                        <p>   </p>
+                                    </div>
+                    </div>
+            </div>
                 
+    
+            <div id="gallery_tag_container">
+                    
                 <div class="tag_group">
                     <ul class="outergrouptag">
                         <li>
@@ -89,13 +124,58 @@
                         </li>
                     </ul>
                 </div>
-
+                
                 <hr>
+                        
+                <div class="tag_group">
+            
+                    <h3>Affiliation</h3>
+                    
+                    <ul class="outergrouptag">
+                            <input type="checkbox" tabindex="3" 
+                            checked id="Journey_to_the_West" name="Journey to the West" class="maincheck" />
+                            <label for="Journey_to_the_West">Journey to the West</label>
+                            <ul class="innergrouptag">
+                                <li>
+                                    <input type="checkbox" tabindex="3" 
+                                    checked id="Journey_to_the_West_Yao" name="Yao">
+                                    <label for="Journey_to_the_West_Yao">Yao</label>
+                                </li>
+                                <li>
+                                    <input type="checkbox" tabindex="3" 
+                                    checked id="Journey_to_the_West_Human" name="Human">
+                                    <label for="Journey_to_the_West_Human">Human</label>
+                                </li>
+                            </ul>
+                    </ul>
+                            
+                    <input type="checkbox" tabindex="3" 
+                    checked id="Investiture of the Gods" name="JInvestiture of the Gods" class="maincheck" />
+                    <label for="Investiture of the Gods">Investiture of the Gods</label>
+                        
+                </div>
+                        
+                <div class="tag_group">
+            
+                    <h3>Drawing Program</h3>
+                    
+                            
+                    <input type="checkbox" tabindex="3" 
+                    checked id="Krita" name="JKrita" class="maincheck" />
+                    <label for="Krita">Krita</label>
+                        
+                            
+                    <input type="checkbox" tabindex="3" 
+                    checked id="Inkscape" name="Inkscape" class="maincheck" />
+                    <label for="Inkscape">Inkscape</label>
+                        
+                </div>
+            
+            </div>    
 
-                <!-- add tags -->
-
-            </div>
-
+        </div>
+        
+        
 
 
         </div>

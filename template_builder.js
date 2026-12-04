@@ -12,8 +12,23 @@ function galleryGen() {
     let no_match_txt = document.getElementById("matches_flavortext").value;
     let add_classes = document.getElementById("additional_classes").value;
 
-    let galimgHTML = `<div id="gallery_images_container">
-<p id="no_tags_txt" style="display:none;">${no_match_txt}</p>`;
+    let galimgHTML = `<div id="image-view"  style="border:none;"> 
+    <div id="gal-btn-container">
+        <div id="prev-nxt-container">
+           <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
+        </div>
+        <div id="x-btn" onclick="removeimage()"> X </div>
+    </div>
+    <div id="alt-image-btn-container"></div>
+    <div id="image-view-info-container" style="bottom: -43vh;">
+        <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
+        <div id="image-view-info"></div>
+    </div>
+</div>   
+
+
+<div id="gallery_images_container">
+    <p id="no_tags_txt" style="display:none;">${no_match_txt}</p>`;
 
     for (const file of dir_picker.files) {
 
@@ -86,7 +101,8 @@ function galleryGen() {
     }
 
 
-    output.textContent = galimgHTML+'</div>';
+    output.textContent = galimgHTML+`
+</div>`;
 
     Prism.highlightElement(output);
 }
@@ -131,7 +147,7 @@ function generateTagItem(type) {
             group: 'nested',
             animation: 130,
             fallbackOnBody: true,
-            swapThreshold: 0.65,
+            swapThreshold: 0.85,
             ghostClass: '.ghost-item',
             handle: '.handle',
             onMove: function(evt){
@@ -160,7 +176,7 @@ var sortable = new Sortable(document.getElementById('tag_list'), {
     group: 'nested',
     animation: 130,
     fallbackOnBody: true,
-    swapThreshold: 0.65,
+    swapThreshold: 0.85,
     ghostClass: '.ghost-item',
     handle: '.handle',
     dataIdAttr: 'id',
@@ -177,7 +193,7 @@ var subSortable = new Sortable(document.getElementById('example_subtag'), {
         group: 'nested',
         animation: 130,
         fallbackOnBody: true,
-        swapThreshold: 0.65,
+        swapThreshold: 0.85,
         ghostClass: '.ghost-item',
         handle: '.handle',
         onMove: function(evt){
@@ -193,7 +209,7 @@ var subsubSortable = new Sortable(document.getElementById('example_subsubtag'), 
     group: 'nested',
     animation: 130,
     fallbackOnBody: true,
-    swapThreshold: 0.65,
+    swapThreshold: 0.85,
     ghostClass: '.ghost-item',
     handle: '.handle',
     onMove: function(evt){
@@ -207,28 +223,14 @@ var subsubSortable = new Sortable(document.getElementById('example_subsubtag'), 
 
 function generateArray(){
     var firstCat = true;
+    var noCat = true;
+    var tagBeforeCat = false;
     var unclosedCat = false;
 
     let output = document.getElementById("tag_highlight-content");
 
     var order = sortable.toArray();
-    var plaintextOrder = `
-<div id="image-view"  style="border:none;"> 
-    <div id="gal-btn-container">
-        <div id="prev-nxt-container">
-           <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
-        </div>
-        <div id="x-btn" onclick="removeimage()"> X </div>
-    </div>
-    <div id="alt-image-btn-container"></div>
-    <div id="image-view-info-container" style="bottom: -43vh;">
-        <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
-        <div id="image-view-info"></div>
-    </div>
-</div>    
-    
-    
-<div id="gallery_tag_container">
+    var plaintextOrder = `<div id="gallery_tag_container">
                 
     <div class="tag_group">
         <ul class="outergrouptag">
@@ -245,7 +247,8 @@ function generateArray(){
         </ul>
     </div>
     
-    <hr>`;
+    <hr>
+    `;
 
     for (var i = 0; i < order.length; i++){
         let currElement = document.getElementById(order[i]).children[1];
@@ -257,28 +260,52 @@ function generateArray(){
     </div>`;
                 unclosedCat = false;
             }
+
+            if (tagBeforeCat){
+                plaintextOrder += `
+
+            </ul>
+
+        </div>
+                    `;
+
+                tagBeforeCat = false;
+            }
+
             plaintextOrder += `
             
     <div class="tag_group">
 
         <h3>${currElement.value}</h3>
+        <ul class="outergrouptag">
         `;
 
             unclosedCat = true;
             if (firstCat) {
                 firstCat = false;
+                noCat = false;
             }
         }
 
         if (document.getElementById(order[i]).classList.contains('tagtag')) {
+            if (firstCat && !tagBeforeCat){
+                tagBeforeCat = true;
 
+                plaintextOrder += `
+            
+        <div class="tag_group">
+
+            <ul class="outergrouptag">
+                    `;
+
+            }
             
 
             if (document.getElementById(order[i]).children[3].childElementCount > 0){
                 var outerid = currElement.value.replace(/\s+/g,'_')
 
                 plaintextOrder += `
-        <ul class="outergrouptag">
+            <li>
                 <input type="checkbox" tabindex="3" 
                 checked id="${outerid}" name="${currElement.value}" class="maincheck" />
                 <label for="${outerid}">${currElement.value}</label>`;
@@ -298,18 +325,19 @@ function generateArray(){
                     </li>`;
                 }
                 subOrder += `
-                </ul>`
+                </ul>
+            </li>
+            `
     
                 plaintextOrder+= subOrder;
-                plaintextOrder += `
-        </ul>`;
             } 
             else {
                 plaintextOrder += `
-                
-        <input type="checkbox" tabindex="3" 
-        checked id="${currElement.value}" name="J${currElement.value}" class="maincheck" />
-        <label for="${currElement.value}">${currElement.value}</label>
+            <li>       
+                <input type="checkbox" tabindex="3" 
+                checked id="${currElement.value}" name="${currElement.value}" class="maincheck" />
+                <label for="${currElement.value}">${currElement.value}</label>
+            </li>
             `;
             }
         }
@@ -317,10 +345,13 @@ function generateArray(){
         
     }
 
-    if (unclosedCat){
+    if (unclosedCat || tagBeforeCat){
         plaintextOrder += `
+        </ul>
+
     </div>`;
     }
+    
     plaintextOrder += `
 
 </div>`
