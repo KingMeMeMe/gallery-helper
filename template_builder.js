@@ -69,13 +69,14 @@ function galleryGen() {
         imgdiv = `
 
         <div loading="lazy" 
-        class="galimg ${add_classes}" id="${id}"
-        style="background-image: url('${thumburl}');"
-        onclick="callImage('${url}', this.id)"><div>
-                            <h2> ${id} </h2>
-                            <h5>  </h5>
-                            <p>   </p>
-                        </div>
+            class="galimg ${add_classes}" id="${id}"
+            style="background-image: url('${thumburl}');"
+            alt=" "
+            onclick="callImage('${url}', this.id)"><div>
+                                <h2> ${id} </h2>
+                                <h5>  </h5>
+                                <p>   </p>
+            </div>
         </div>`
 
         galimgHTML += imgdiv;

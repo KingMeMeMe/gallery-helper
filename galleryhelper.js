@@ -190,6 +190,15 @@ function createAltImgs(currentimg, imgsrc, imgalt) {
         altimgbtn.innerHTML = `Alt #${num}`;
       }
 
+      let alt_text = altimgs[i].getAttribute('alt');
+      if (alt_text === undefined){
+        alt_text = altimgs[i].dataset.alt;
+        
+        if (alt_text === undefined){
+          alt_text = "alt text unavailable"
+        }
+      }
+
       altimgbtn.setAttribute('onclick', `showAlt('altimgbtn_${num}', '${altimgs[i].src}', '${altimgs[i].getAttribute('alt')}')`);
 
       altimgbtncontainer.appendChild(altimgbtn);

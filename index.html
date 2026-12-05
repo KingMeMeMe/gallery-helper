@@ -192,6 +192,217 @@
                
             </div>
 
+
+            <hr style="width: 80%; border-top: 5px dotted #6c2d1525; border-bottom:none;">
+
+            <div>
+            <h2 style="margin-bottom:-0.05em">An Explanation of a Single Gallery Entry</h2>
+            <i style="font-size:smaller; ">And how to make use of supported features that can't be generated with the above!</i>
+
+            <pre><code class="language-html" onload="Prism.highlightElement(this)">&lt;div loading="lazy" tabindex="0"
+    class="galimg [additional classes here]" id="[id here]"
+    style="background-image: url([thumbnail url here]);"
+    alt="[alt text for main entry here]"
+    onclick="callImage([main entry url here], this.id, this.getAttribute('alt'))"&gt;&lt;div class="galdesc"&gt;
+                        &lt;h2&gt; [title here]          &lt;/h2&gt;
+                        &lt;h5&gt; [subtitle here]       &lt;/h5&gt;
+                        &lt;p&gt;  [description here]    &lt;/p&gt;
+    &lt;/div&gt;
+
+            &lt;!-- This is a comment. Below here are features that aren't generated above. --&gt;
+
+            &lt;div class="galstamp"&gt;
+                &lt;img src="[stamp url here]" alt="[stamp alt text here]"&gt;
+                &lt;img src="[stamp url here]" alt="[stamp alt text here]"&gt;
+                ...
+            &lt;/div&gt;
+    
+            &lt;img class="galimg_alt" alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+            &lt;source class="galimg_alt" data-alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+            &lt;video class="galimg_alt" data-alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+            &lt;iframe class="galimg_alt" data-alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+            ...
+&lt;/div&gt;</code></pre>
+
+            <div style="font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;">
+                <p>Above is a single entry for the gallery! 
+                    The generator above it simply takes a list of all the files in your selected directory, along with all the parameters you input, 
+                    and it generates an entry for each file, along with some surrounding framework to support behavior for displaying the image in focus and what to display when no entries match the user-selected tags.</p>
+
+                <h3 id="extra_click"
+                style="margin-bottom:-0.05em; cursor: pointer;" onclick="if (document.getElementById('extras_closed').style.display === 'inline'){
+                    document.getElementById('extras_details').style.display='block'; 
+                    document.getElementById('extras_closed').style.display='none';
+                    document.getElementById('extras_opened').style.display='inline';}
+                    else {
+                    document.getElementById('extras_details').style.display='none'; 
+                    document.getElementById('extras_closed').style.display='inline';
+                    document.getElementById('extras_opened').style.display='none';
+                    }">
+                <span id="extras_closed" style="display:inline">&#9656;</span>
+                <span id="extras_opened" style="display:none">&#9662;</span> Tell me about the extra features! </h3> 
+
+                <div id="extras_details" style="display:none; margin-top: 1em" hidden="until-found">
+                    There are two extra features you can add to a gallery entry. Gallery stamps display on the thumbnail of an entry for a quick visual indicator of some trait, and entry alternates are alternative files you can tie to the same entry.
+                    
+
+                    <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
+                        <p id="gallerystamp_explanation" hidden="until-found"><u><b>Gallery Stamps, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galstamp"</code> </b></u></p>
+                        <p>The gallery stamps are seen in <b><u>lines 13-17</u></b> in the above code block.
+                        <br>
+                        Their purpose is to serve as a quick visual indicator of some trait, so users can tell from at a glance of your thumbnails. 
+                        For example, you could use these to indicate newly added entries, your personal favorites, or maybe entries that are disappearing soon for whatever reason.</p>
+                        
+                        <p>Each gallery stamp is an image, and all of them are housed within the encompassing "galstamp" class div. 
+                        There's no strict limit on how many galstamps you can add, but they lay atop your entry's thumbnail so visibility will be obscured depending on the size of each and the amount there are. 
+                        However, if you make use of the CSS, you can use the "<code class="language-css" onload="Prism.highlightElement(this)" style="border:none">.galimg:hover</code>" pseudoclass to change the opacity when a user hovers over it.</p>
+                        <p>To use gallery stamps, simply add the "galstamp" div in the same spot as shown in the code block above: after the "galdesc" div closer but before the final "galimg" div closer.
+                            If you're using in them conjunction with gallery alternates, I recommend placing your "galstamp" before your "galimg_alt"s as well. 
+                            Add your "img" tags into the "galstamp" div and make any CSS changes as necessary. 
+                        </p>
+                        <p>Small images work best. I personally use 64px by 64px icons, and the provided CSS files resize them to 1.5em.</p>
+
+                    </div>
+
+                    <br>
+                    <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
+                        <p id="entryalternates_explanation" hidden="until-found"><u><b>Entry Alternates, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galimg_alt"</code> </b></u></p>
+                        <p>The entry alternates are seen in <b><u>lines 19-22</u></b> in the above code block.
+                        <br>
+                        Their purpose is to showcase an alternate file categorized under the same entry for organizational purposes.
+                        For example, you could show work-in-progress pics, multiple angles of a 3D model, renders alongside a 3D viewer, alternate costumes for a reference sheet, still shots for an animation.</p>
+                        
+                        <p>All file-types supported by the gallery framework are supported for entry alternates. They can even be a different type from the main entry file.
+                            <br>
+                            Any HTML tag that supports the "src" attribute can be used to hold an entry alternate so long as it has the "galimg_alt" class, but I recommend using the "source" tag or the "img," "video," or "iframe" tags as necessary. 
+                            If you use "source," "video," or "iframe," please use "data-alt" in place of "alt" if you wish to support alt text.
+                        </p>
+
+                        <p>To use entry alternates, simple add the entry alternates in the same spot as shown in the code block above: after the "galdesc" div closer but before the final "galimg" div closer.
+                            If you're using in them conjunction with gallery alternates, I recommend placing your "galimg_alt"s after your "galstamp" div as well.
+                        </p>
+                        <p>
+                            
+                            Add your file url and alt text into the "galimg_alt" tag and you should be good to go. 
+                            Optionally, you can title the button used to switch to the entry alternate using "data-btnlabel" (also supported for naming the button to switch to the main entry). 
+                            If the button is not named, by default the main entry's button will read "Main Image" and the entry alternates' buttons will read "Alt #[number]".
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <h3 id="explain_click"
+                style="margin-bottom:-0.05em; cursor: pointer;" onclick="if (document.getElementById('explain_closed').style.display === 'inline'){
+                    document.getElementById('full_explanation').style.display='block'; 
+                    document.getElementById('explain_closed').style.display='none';
+                    document.getElementById('explain_opened').style.display='inline';}
+                    else {
+                    document.getElementById('full_explanation').style.display='none'; 
+                    document.getElementById('explain_closed').style.display='inline';
+                    document.getElementById('explain_opened').style.display='none';
+                    }">
+                <span id="explain_closed" style="display:inline">&#9656;</span>
+                <span id="explain_opened" style="display:none">&#9662;</span> Tell me what each of those lines does! </h3> 
+                    
+                <div id="full_explanation" style="display:none; margin-top: 0.1em">
+                    <p>Each galimg div works double-duty, serving as the thumbnail image on the wider gallery page while also holding all the information necessary for the Javascript to construct its in-focus counterpart. </p>
+                    <br>
+                    <ul id="full_explanation">
+                        <li><b>Line 1</b>
+                            <ul>
+                                <li>
+                                    The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">loading="lazy"</code>  attribute is so that entries will only be loaded upon scrolling into view, to speed up loading of the entire page. 
+                                </li>
+                                <li>
+                                    The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">tabindex="0"</code>  attribute is for accessibility, allowing for the entries to be cycled through using the “tab” button in the order they are displayed on the page. 
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li><b>Line 2</b>
+                            <ul>
+                                <li>
+                                    For the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">class</code>  attribute, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galimg"</code>  is necessary for the included CSS base and Javascript code to identify the div as a gallery entry. 
+                                    <br>More classes should be added so that the Javascript code can display entries dynamically depending on whether they include the selected tags.
+                                </li>
+                                <li>
+                                    The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">id</code> attribute is the unique identifier which will allow the Javascript code to access the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galdesc"</code> and <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galimg_alt"</code> divs included inside the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galimg"</code> div.
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Line 3</b> 
+                            <ul>
+                                <li>The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">style="background-image: url([thumbnail url here])"</code>  attribute stores the thumbnail image.</li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Line 4</b> 
+                            <ul>
+                                <li>The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">alt</code>  attribute stores the alt text for the main entry file.</li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Line 5</b> 
+                            <ul>
+                                <li>The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">onclick</code>  attribute takes the source of the main entry file, the entry's <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">id</code> attribute, and the entry's <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">alt</code> attribute, so that all three can be used to display the image in-focus. 
+                                <br>
+                                The <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">id</code> attribute allows the Javascript to access all the included details of the entry, such as the description and alternate images.</li>
+                                <li>
+                                    It is important that the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">&lt;div class="galdesc"&gt;</code> is touching 
+                                    the last <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">&gt;</code> with no whitespace in-between.
+                                    <br>
+                                    This is because the Javascript code which fetches the description uses the HTML DOM <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">firstChild</code> property.
+                                    This property considers whitespace to be a child, so whitespace will be fetched instead of the description in <b><u>lines 6-8</u></b> if present.
+                                    
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        <li> <b>Line 6-8</b> 
+                            <ul>
+                                <li>These lines store the description associatd with the entry.</li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Line 9</b> 
+                            <ul>
+                                <li>This line closes the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">&lt;div class="galdesc"&gt;</code>.</li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Lines 13-17</b> 
+                            <ul>
+                                <li>These line store the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">&lt;galstamp&gt;</code> class gallery stamps, which are discussed <a href="#gallerystamp_explanation" onclick="document.getElementById('extra_click').click()">in the above tab.</a></li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Lines 19-22</b> 
+                            <ul>
+                                <li>These line store the <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">&lt;galimg_alt&gt;</code> class entry alternates, which are discussed <a href="#entryalternates_explanation" onclick="document.getElementById('extra_click').click()">in the above tab.</a></li>
+                            </ul>
+                        </li>
+
+                        <li> <b>Line 24</b> 
+                            <ul>
+                                <li>This line closes off the whole div.</li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                
+                </div>
+
+            </div>
+
+            </div>
+
+
             <br><br>
 
             <div id="tag_generator">

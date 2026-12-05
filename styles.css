@@ -64,6 +64,24 @@ a:visited {
     max-height: 50vh;
 }
 
+#full_explanation {
+    margin-top:-0.5em;
+}
+#full_explanation > li:nth-child(even) {
+    background-color: rgba(232, 208, 191, 0.323);
+}
+#full_explanation > li:nth-child(odd) {
+    background-color: rgba(232, 208, 191, 0.667);
+}
+#full_explanation > li {
+    list-style-position: inside;
+    padding: 0.5em;
+
+}
+#full_explanation > li li {
+    padding-top: 0.5em;
+
+}
 
 
 .list-group-item  {
