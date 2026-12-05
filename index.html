@@ -171,11 +171,13 @@
                                     <i style="font-size:smaller">Separate with spaces, no commas</i>
                                 </div>
                             </div> 
+
                             
                         </div>
                         <br>
                         
-                        <button type="button" onclick="galleryGen()">Generate</button><br>
+                        <button type="button" onclick="galleryGen()">Generate</button><br><br>
+                        <p>It is recommended to place the "image-view" div above the body, <br>but the "gallery_container" div within the body.</p>
                     </form>
 
                     <div>
@@ -232,7 +234,9 @@
             <div style="font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;">
                 <p>Above is a single entry for the gallery! 
                     The generator above it simply takes a list of all the files in your selected directory, along with all the parameters you input, 
-                    and it generates an entry for each file, along with some surrounding framework to support behavior for displaying the image in focus and what to display when no entries match the user-selected tags.</p>
+                    and it generates an entry for each file, along with some surrounding framework to support behavior for displaying the image in focus and what to display when no entries match the user-selected tags.
+                <br><br>
+                    If you ever want to add to your gallery, you can follow the above format for new entries, or just put the new files in a folder and use the generator again. Then add the new entries to the gallery, and they should work just like the originals.</p>
 
                 <h3 id="extra_click"
                 style="margin-bottom:-0.05em; cursor: pointer;" onclick="if (document.getElementById('extras_closed').style.display === 'inline'){
@@ -247,12 +251,12 @@
                 <span id="extras_closed" style="display:inline">&#9656;</span>
                 <span id="extras_opened" style="display:none">&#9662;</span> How to Use the Extra Features </h3> 
 
-                <div id="extras_details" style="display:none; margin-top: 1em" hidden="until-found">
+                <div id="extras_details" style="display:none; margin-top: 1em">
                     There are two extra features you can add to a gallery entry. Gallery stamps display on the thumbnail of an entry for a quick visual indicator of some trait, and entry alternates are alternative files you can tie to the same entry.
                     
 
                     <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
-                        <p id="gallerystamp_explanation" hidden="until-found"><u><b>Gallery Stamps, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galstamp"</code> </b></u></p>
+                        <p id="gallerystamp_explanation"><u><b>Gallery Stamps, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galstamp"</code> </b></u></p>
                         <p>The gallery stamps are seen in <b><u>lines 13-17</u></b> in the above code block.
                         <br>
                         Their purpose is to serve as a quick visual indicator of some trait, so users can tell from at a glance of your thumbnails. 
@@ -271,7 +275,7 @@
 
                     <br>
                     <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
-                        <p id="entryalternates_explanation" hidden="until-found"><u><b>Entry Alternates, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galimg_alt"</code> </b></u></p>
+                        <p id="entryalternates_explanation"><u><b>Entry Alternates, <code class="language-html" onload="Prism.highlightElement(this)" style="border:none">"galimg_alt"</code> </b></u></p>
                         <p>The entry alternates are seen in <b><u>lines 19-22</u></b> in the above code block.
                         <br>
                         Their purpose is to showcase an alternate file categorized under the same entry for organizational purposes.
@@ -452,6 +456,11 @@
                            <br>
                         </div>
                         <button type="button" id="generateTags_btn" onclick="generateArray()">Generate</button>
+
+                        <br>
+                        <p>If you are using <a href="basic-gallerytag.css" target="_blank">basic-gallerytag.css</a>, it is recommended to place the whole "gallery_tag_container" div within the "gallery-container" div generated above.
+                        <br><br>
+                        But you're also allowed to freely use this list generator and <a href="taghelper.js" target="_blank">taghelper.js</a> for non-gallery stuff!</p>
 
                        <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"></script>
 

@@ -12,9 +12,7 @@ function galleryGen() {
     let no_match_txt = document.getElementById("matches_flavortext").value;
     let add_classes = document.getElementById("additional_classes").value;
 
-    let galimgHTML = `<div id="gallery_container">
-
-<div id="image-view"  style="border:none;"> 
+    let galimgHTML = `<div id="image-view"  style="border:none;"> 
     <div id="gal-btn-container">
         <div id="prev-nxt-container">
            <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
@@ -27,10 +25,11 @@ function galleryGen() {
         <div id="image-view-info"></div>
     </div>
 </div>   
+    
+<div id="gallery_container">
 
-
-<div id="gallery_images_container">
-    <p id="no_tags_txt" style="display:none;">${no_match_txt}</p>`;
+    <div id="gallery_images_container">
+        <p id="no_tags_txt" style="display:none;">${no_match_txt}</p>`;
 
     for (const file of dir_picker.files) {
 
@@ -101,10 +100,11 @@ function galleryGen() {
         if (externalSites[i].trim().length > 0) {
            imgdiv = `
 
-            <div loading="lazy" 
+            <div loading="lazy" tabindex="0"
             class="galimg ${add_classes}" id="[LINK PLACEHOLDER ID]"
             style="background-image: url('[LINK PLACEHOLDER BG URL]');"
-            onclick="callImage('${externalSites[i]}', this.id)"><div>
+            alt=" "
+            onclick="callImage('${externalSites[i]}', this.id)"><div class="galdesc">
                                 <h2> [LINK PLACEHOLDER TITLE] </h2>
                                 <h5>  </h5>
                                 <p>   </p>
@@ -117,6 +117,7 @@ function galleryGen() {
 
 
     output.textContent = galimgHTML+`
+    
     </div>
 </div>`;
 
@@ -351,8 +352,8 @@ function generateArray(){
                 plaintextOrder += `
             <li>       
                 <input type="checkbox" tabindex="3" 
-                checked id="${currElement.value}" name="${currElement.value}" class="maincheck" />
-                <label for="${currElement.value}">${currElement.value}</label>
+                checked id="${currElement.value.replace(/\s+/g,'_')}" name="${currElement.value}" class="maincheck" />
+                <label for="${currElement.value.replace(/\s+/g,'_')}">${currElement.value}</label>
             </li>
             `;
             }
