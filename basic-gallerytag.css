@@ -5,21 +5,14 @@
     column-gap: 10px;
 
     margin: auto;
-    padding: 1em;
-
-    width: 75vw;
-    height: 70vh;
+    padding: 2em;
 
     border-color: rgb(198, 163, 140);
-    border-width: 0.5em;
-    border-radius: 0.25em;
-
-    background-color: rgb(255, 237, 217);
 
     color:#4d2005;
 }
 
-#image-view,  #help_container {
+#image-view {
     border: none;
     display: none;
     position: fixed;
@@ -31,9 +24,6 @@
     background-color: #040404d5;
     justify-content: center;
     
-}
-#help_container {
-    display: none;
 }
 
 #gal-btn-container, #alt-image-btn-container {

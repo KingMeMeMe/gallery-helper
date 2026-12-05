@@ -46,7 +46,7 @@
     </head> 
 
 
-    <body onload="tagInput()">
+    <body onload="tagInput()" style="background-color: rgb(255, 237, 217);">
  
         <div id="image-view"  style="border:none;"> 
             <div id="gal-btn-container">
@@ -63,53 +63,72 @@
         </div>   
         
         <div id="gallery_container">
+            <div id="image-view"  style="border:none;"> 
+                <div id="gal-btn-container">
+                    <div id="prev-nxt-container">
+                       <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
+                    </div>
+                    <div id="x-btn" onclick="removeimage()"> X </div>
+                </div>
+                <div id="alt-image-btn-container"></div>
+                <div id="image-view-info-container" style="bottom: -43vh;">
+                    <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
+                    <div id="image-view-info"></div>
+                </div>
+            </div>   
+            
+            
             <div id="gallery_images_container">
-                <p id="no_tags_txt" style="display:none;">No matching entries!</p>
+                <p id="no_tags_txt" style="display:none;"></p>
             
                     <div loading="lazy" 
-                    class="galimg " id="burning"
-                    style="background-image: url('static/thumbnails/burning_thumb.png');"
-                    onclick="callImage('static/gallery/test_thumbs/burning.png', this.id)"><div>
-                                        <h2> burning </h2>
-                                        <h5>  </h5>
-                                        <p>   </p>
-                                    </div>
+                        class="galimg " id="burning"
+                        style="background-image: url('static/test_thumbs/burning.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/burning.png', this.id)"><div>
+                                            <h2> burning </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
                     </div>
             
                     <div loading="lazy" 
-                    class="galimg " id="gonehome"
-                    style="background-image: url('static/thumbnails/gonehome_thumb.png');"
-                    onclick="callImage('static/gallery/test_thumbs/gonehome.png', this.id)"><div>
-                                        <h2> gonehome </h2>
-                                        <h5>  </h5>
-                                        <p>   </p>
-                                    </div>
+                        class="galimg " id="gonehome"
+                        style="background-image: url('static/test_thumbs/gonehome.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/gonehome.png', this.id)"><div>
+                                            <h2> gonehome </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
                     </div>
             
                     <div loading="lazy" 
-                    class="galimg " id="dressingroom"
-                    style="background-image: url('static/thumbnails/dressingroom_thumb.png');"
-                    onclick="callImage('static/gallery/test_thumbs/dressingroom.png', this.id)"><div>
-                                        <h2> dressingroom </h2>
-                                        <h5>  </h5>
-                                        <p>   </p>
-                                    </div>
+                        class="galimg " id="dressingroom"
+                        style="background-image: url('static/test_thumbs/dressingroom.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/dressingroom.png', this.id)"><div>
+                                            <h2> dressingroom </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
                     </div>
             
                     <div loading="lazy" 
-                    class="galimg " id="favoritefruit"
-                    style="background-image: url('static/thumbnails/favoritefruit_thumb.png');"
-                    onclick="callImage('static/gallery/test_thumbs/favoritefruit.png', this.id)"><div>
-                                        <h2> favoritefruit </h2>
-                                        <h5>  </h5>
-                                        <p>   </p>
-                                    </div>
+                        class="galimg " id="favoritefruit"
+                        style="background-image: url('static/test_thumbs/favoritefruit.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/favoritefruit.png', this.id)"><div>
+                                            <h2> favoritefruit </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
                     </div>
             </div>
                 
-    
+
             <div id="gallery_tag_container">
-                    
+                
                 <div class="tag_group">
                     <ul class="outergrouptag">
                         <li>
@@ -126,12 +145,14 @@
                 </div>
                 
                 <hr>
+                
                         
                 <div class="tag_group">
             
                     <h3>Affiliation</h3>
-                    
                     <ul class="outergrouptag">
+                    
+                        <li>
                             <input type="checkbox" tabindex="3" 
                             checked id="Journey_to_the_West" name="Journey to the West" class="maincheck" />
                             <label for="Journey_to_the_West">Journey to the West</label>
@@ -147,32 +168,39 @@
                                     <label for="Journey_to_the_West_Human">Human</label>
                                 </li>
                             </ul>
-                    </ul>
-                            
-                    <input type="checkbox" tabindex="3" 
-                    checked id="Investiture of the Gods" name="JInvestiture of the Gods" class="maincheck" />
-                    <label for="Investiture of the Gods">Investiture of the Gods</label>
+                        </li>
+                        
+                        <li>       
+                            <input type="checkbox" tabindex="3" 
+                            checked id="Investiture of the Gods" name="Investiture of the Gods" class="maincheck" />
+                            <label for="Investiture of the Gods">Investiture of the Gods</label>
+                        </li>
                         
                 </div>
                         
                 <div class="tag_group">
             
-                    <h3>Drawing Program</h3>
+                    <h3>Drawing Software</h3>
+                    <ul class="outergrouptag">
                     
-                            
-                    <input type="checkbox" tabindex="3" 
-                    checked id="Krita" name="JKrita" class="maincheck" />
-                    <label for="Krita">Krita</label>
+                        <li>       
+                            <input type="checkbox" tabindex="3" 
+                            checked id="Krita" name="Krita" class="maincheck" />
+                            <label for="Krita">Krita</label>
+                        </li>
                         
-                            
-                    <input type="checkbox" tabindex="3" 
-                    checked id="Inkscape" name="Inkscape" class="maincheck" />
-                    <label for="Inkscape">Inkscape</label>
+                        <li>       
+                            <input type="checkbox" tabindex="3" 
+                            checked id="Inkscape" name="Inkscape" class="maincheck" />
+                            <label for="Inkscape">Inkscape</label>
+                        </li>
                         
+                    </ul>
+            
                 </div>
             
-            </div>    
-
+            </div>
+    
         </div>
         
         

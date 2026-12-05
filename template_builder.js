@@ -60,11 +60,23 @@ function galleryGen() {
         var thumburl = '';
 
         if ((thumb_altdir == null) || (thumb_altdir.trim().length == 0)){
-            xtensionPos = url.lastIndexOf('/');
-            thumburl = url.substring(0,extensionPos)+thumbName;
+            extensionPos = url.lastIndexOf('/');
+            thumburl = url.substring(0,extensionPos+1)+thumbName;
         } else {
             thumburl = thumb_altdir+thumbName;
         }
+
+        // imgdiv = `
+        // name: ${name}
+        // extensionPos:   ${extensionPos}
+        // extension:      ${extension}
+        // id:             ${id}
+        // thumbName:      ${thumbName}
+        
+        // thumb_altdir:   ${thumb_altdir}, ${url.substring(0,extensionPos)}
+        // thumbUrl:       ${thumburl}
+        
+        // `
 
         imgdiv = `
 
