@@ -21,11 +21,7 @@ const altimgbtncontainer = document.getElementById('alt-image-btn-container');
 document.addEventListener("keydown", function(e) {
   //exit focused image
   if ((e.key === "Escape") || (e.key === "Esc") || (e.keyCode == 27)) {
-     if (document.getElementById('help_container').style.display == 'flex') {
-        document.getElementById('help_container').style.display = 'none';
-      } else{
-        removeimage();
-     } 
+    removeimage();
   }
   //prev image
   if ((e.key === "ArrowLeft") || (e.keyCode == 37)) {
@@ -207,7 +203,6 @@ function createAltImgs(currentimg, imgsrc, imgalt) {
 }
 
 function callImage(imgsrc, imgid, imgalt) {
-  document.getElementById('scroll_up_btn').style.display = 'none';
   
   let loader = document.createElement('div');
   loader.setAttribute('id', 'loader');
@@ -269,10 +264,6 @@ function removeimage() {
   currentimg_id = undefined;
   infocontainer.style.bottom = "-43vh";
   console.log(currentimg_id);
-
- if ((document.body.scrollTop > 500) || (document.documentElement.scrollTop > 500)) {
-    document.getElementById('scroll_up_btn').style.display = 'block';
-  } 
 
   let url = new URL(window.location.href); 
   url.searchParams.delete('id');
@@ -382,7 +373,6 @@ function updateGal() {
   if (selectedtags.includes('all_toggle')) {
     for (var i = 0; i < allcontent.length; i ++) {allcontent[i].style.display = 'block';}
     document.getElementById('no_tags_txt').style.display="none";
-    document.getElementById('arrayMessage').innerHTML = allcontent.length;
 
     window.history.replaceState(null, '', 'gallery.html');
   }
@@ -391,7 +381,6 @@ function updateGal() {
   //no tags, show nothing but prompt for tag selection
   else if ((selectedtags.length == 0) || (tagsInclusive & selectedtags.length == 1)) {
     document.getElementById('no_tags_txt').style.display="inline";
-    document.getElementById('arrayMessage').innerHTML = "0";
     for (var i = 0; i < allcontent.length; i ++) {allcontent[i].style.display = 'none';}
 
     window.history.replaceState(null, '', 'gallery.html');
@@ -439,14 +428,6 @@ function updateGal() {
       wantedcontent[j].style.display = 'block';
     }
 
-    //show associated theme blurbs if only theme tags are selected 
-    if (filters.themes.length > 0 & filters.cat.length == 0 & filters.softlang.length == 0) {
-      for (var j = 0; j < filters.themes.length; j++) {
-        var associatedblurb = document.getElementById("theme_blurb_".concat(filters.themes[j]));
-        associatedblurb.style.display = 'block';
-      }
-    }
-
     
     //update url
     let newUrl = new URL(window.location.href); 
@@ -463,10 +444,6 @@ function updateGal() {
     }
 
     window.history.replaceState( null, '', newUrl);
-
-
-    //update count
-    document.getElementById('arrayMessage').innerHTML = wantedcontent.length;
 
   }
 }
