@@ -12,7 +12,9 @@ function galleryGen() {
     let no_match_txt = document.getElementById("matches_flavortext").value;
     let add_classes = document.getElementById("additional_classes").value;
 
-    let galimgHTML = `<div id="image-view"  style="border:none;"> 
+    let galimgHTML = `<div id="gallery_container">
+
+<div id="image-view"  style="border:none;"> 
     <div id="gal-btn-container">
         <div id="prev-nxt-container">
            <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
@@ -21,7 +23,7 @@ function galleryGen() {
     </div>
     <div id="alt-image-btn-container"></div>
     <div id="image-view-info-container" style="bottom: -43vh;">
-        <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')">Details</div>
+        <div id="image-view-info-btn" onclick="toggleInfo()">Details</div>
         <div id="image-view-info"></div>
     </div>
 </div>   
@@ -80,11 +82,11 @@ function galleryGen() {
 
         imgdiv = `
 
-        <div loading="lazy" 
+        <div loading="lazy" tabindex="0"
             class="galimg ${add_classes}" id="${id}"
             style="background-image: url('${thumburl}');"
             alt=" "
-            onclick="callImage('${url}', this.id)"><div>
+            onclick="callImage('${url}', this.id, this.getAttribute('alt'))"><div class="galdesc">
                                 <h2> ${id} </h2>
                                 <h5>  </h5>
                                 <p>   </p>
@@ -115,6 +117,7 @@ function galleryGen() {
 
 
     output.textContent = galimgHTML+`
+    </div>
 </div>`;
 
     Prism.highlightElement(output);
