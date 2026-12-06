@@ -230,10 +230,11 @@
 
     filter: drop-shadow(3px 3px 2px #60312168);
     
+
+    background-attachment: scroll;
     background-clip: padding-box;
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
     
 }
 .galimg > h2, .galimg > h5, .galimg > p {

@@ -66,63 +66,61 @@
             <div id="gallery_container" class="swing">
                 
                 
-                
-                
                 <div id="gallery_images_container">
                     <p id="no_tags_txt" style="display:none;">No matches!</p>
                 
-                        <div loading="lazy" tabindex="0"
-                            class="galimg Journey_to_the_West" id="burning"
-                            style="background-image: url('static/test_thumbs/burning.png');"
-                            alt=" "
-                            onclick="callImage('static/test_thumbs/burning.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                                <h2> burning </h2>
-                                                <h5>  </h5>
-                                                <p>   </p>
-                            </div>
+                    <div loading="lazy" tabindex="0"
+                        class="galimg Journey_to_the_West Journey_to_the_West_Yao" id="demo_zbj"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_zbj_thumb.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/demo_zbj.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
+                                            <h2> demo_zbj </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
                         </div>
-                
-                        <div loading="lazy" tabindex="0"
-                            class="galimg Journey_to_the_West" id="gonehome"
-                            style="background-image: url('static/test_thumbs/gonehome.png');"
-                            alt=" "
-                            onclick="callImage('static/test_thumbs/gonehome.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                                <h2> gonehome </h2>
-                                                <h5>  </h5>
-                                                <p>   </p>
-                            </div>
-                        </div>
-                
-                        <div loading="lazy" tabindex="0"
-                            class="galimg Journey_to_the_West" id="dressingroom"
-                            style="background-image: url('static/test_thumbs/dressingroom.png');"
-                            alt=" "
-                            onclick="callImage('static/test_thumbs/dressingroom.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                                <h2> dressingroom </h2>
-                                                <h5>  </h5>
-                                                <p>   </p>
-                            </div>
-                        </div>
-                
-                        <div loading="lazy" tabindex="0"
-                            class="galimg Investiture_of_the_Gods" id="favoritefruit"
-                            style="background-image: url('static/test_thumbs/favoritefruit.png');"
-                            alt=" "
-                            onclick="callImage('static/test_thumbs/favoritefruit.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                                <h2> favoritefruit </h2>
-                                                <h5>  </h5>
-                                                <p>   </p>
-                            </div>
-                        </div>
+                    </div>
 
-                        
+                    <div loading="lazy" tabindex="0"
+                        class="galimg Journey_to_the_West Journey_to_the_West_Yao" id="demo_swk"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_swk_thumb.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/demo_swk.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
+                                            <h2> demo_swk </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
+                    </div>
+            
+                    <div loading="lazy" tabindex="0"
+                        class="galimg Journey_to_the_West Investiture_of_the_Gods" id="demo_lnz"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_lnz_thumb.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/demo_lnz.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
+                                            <h2> demo_lnz </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
+                    </div>
+            
+                    <div loading="lazy" tabindex="0"
+                        class="galimg Investiture_of_the_Gods" id="demo_lzz"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_lzz_thumb.png');"
+                        alt=" "
+                        onclick="callImage('static/test_thumbs/demo_lzz.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
+                                            <h2> demo_lzz </h2>
+                                            <h5>  </h5>
+                                            <p>   </p>
+                        </div>
+                    </div>
+
+                            
                 </div>
                     
     
                 <div id="gallery_tag_container">
-                    
+                
                     <div class="tag_group">
-                        <ul class="outergrouptag">
+                        <ul class="outergrouptag" id="utility_tags">
                             <li>
                                 <input type="checkbox" tabindex="3" 
                                 checked id="all_toggle" name="All works" class="maincheck" />
@@ -142,7 +140,7 @@
                     <div class="tag_group">
                 
                         <h3>Affiliation</h3>
-                        <ul class="outergrouptag">
+                        <ul class="outergrouptag" id="Affiliation">
                         
                             <li>
                                 <input type="checkbox" tabindex="3" 
@@ -153,6 +151,11 @@
                                         <input type="checkbox" tabindex="3" 
                                         checked id="Journey_to_the_West_Yao" name="Yao">
                                         <label for="Journey_to_the_West_Yao">Yao</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" tabindex="3" 
+                                        checked id="Journey_to_the_West_Heaven" name="Heaven">
+                                        <label for="Journey_to_the_West_Heaven">Heaven</label>
                                     </li>
                                     <li>
                                         <input type="checkbox" tabindex="3" 
@@ -173,18 +176,12 @@
                     <div class="tag_group">
                 
                         <h3>Drawing Software</h3>
-                        <ul class="outergrouptag">
+                        <ul class="outergrouptag" id="Drawing_Software">
                         
                             <li>       
                                 <input type="checkbox" tabindex="3" 
                                 checked id="Krita" name="Krita" class="maincheck" />
                                 <label for="Krita">Krita</label>
-                            </li>
-                            
-                            <li>       
-                                <input type="checkbox" tabindex="3" 
-                                checked id="Inkscape" name="Inkscape" class="maincheck" />
-                                <label for="Inkscape">Inkscape</label>
                             </li>
                             
                         </ul>

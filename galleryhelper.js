@@ -1,10 +1,24 @@
 // CODED BY KINGMEMEME/MONKEYKENG, 2026
 
-
-
 // "callImage" and "removeimage" code originally inspired by IMGENAME on neocities
 // https://imgename.neocities.org/guides/misc-guides#javascript
 // then i made a whoooooooooole lotta edits 
+
+//set up filters for search params
+//also load image and tags based off existing params
+var blank_filters = {};
+window.onload = function() {
+  var f = document.getElementsByClassName('outergrouptag');
+  for (var i = 0; i < f.length; i++){
+    if (f[i].hasAttribute('id')){
+      let outerid = f[i].id;
+      blank_filters[outerid] = [];
+    }
+  }
+
+  tagInput();
+  
+}
 
 const imageview = document.getElementById('image-view');
 const prevbtn = document.getElementById('prev-btn');
@@ -374,7 +388,7 @@ function updateGal() {
     for (var i = 0; i < allcontent.length; i ++) {allcontent[i].style.display = 'block';}
     document.getElementById('no_tags_txt').style.display="none";
 
-    window.history.replaceState(null, '', 'gallery.html');
+    window.history.replaceState(null, '', window.location.origin + window.location.pathname);
   }
 
 
@@ -383,7 +397,7 @@ function updateGal() {
     document.getElementById('no_tags_txt').style.display="inline";
     for (var i = 0; i < allcontent.length; i ++) {allcontent[i].style.display = 'none';}
 
-    window.history.replaceState(null, '', 'gallery.html');
+    window.history.replaceState(null, '', window.location.origin + window.location.pathname);
   }
 
 
@@ -393,13 +407,13 @@ function updateGal() {
     for (var i = 0; i < allcontent.length; i ++) {
       allcontent[i].style.display = 'none';
       }
-      
-    var filters = {themes:[], cat:[],softlang:[],misc:[]};
 
     let wantedcontenttags = "";
+    var filters = structuredClone(blank_filters);
+    
     for (var i = 0; i < selectedtags.length; i++) {
       wantedcontenttags = wantedcontenttags.concat(`.${selectedtags[i]}`);
-
+      
       //if tags are toggled to be inclusive, add comma so querySelectorAll does OR instead of AND
       if (tagsInclusive & (i < selectedtags.length-1)) {
         wantedcontenttags = wantedcontenttags.concat(', ');
@@ -407,18 +421,12 @@ function updateGal() {
 
 
       //add tags to filters array for search parameter handling 
-      if (selectedtags[i].startsWith("themes_")){
-        filters.themes.push(selectedtags[i].substring(7));
+      var catpos = selectedtags[i].lastIndexOf('-_-');
+      var curcat = selectedtags[i].substring(0,catpos);
+      if (Object.keys(filters).includes(curcat)){
+        filters[curcat].push(selectedtags[i].substring(catpos+3))
       }
-      if (selectedtags[i].startsWith("cat_")) {
-        filters.cat.push(selectedtags[i].substring(4));
-      }
-      if (selectedtags[i].startsWith("softlang_")) {
-        filters.softlang.push(selectedtags[i].substring(9));
-      }
-      if (selectedtags[i].startsWith("misc_")) {
-        filters.misc.push(selectedtags[i].substring(5));
-      }
+
     }
 
 
@@ -427,10 +435,13 @@ function updateGal() {
     for (var j = 0; j < wantedcontent.length; j ++) {
       wantedcontent[j].style.display = 'block';
     }
-
+    if (wantedcontent.length == 0) {
+      document.getElementById('no_tags_txt').style.display="inline";
+    }
+    
     
     //update url
-    let newUrl = new URL(window.location.href); 
+    let newUrl = new URL(window.location.origin + window.location.pathname); 
     for (const[taggroup, tags] of Object.entries(filters)){
       if (tags.length != 0){
         newUrl.searchParams.set(taggroup, tags.join(','));
@@ -458,6 +469,7 @@ gallery_tag_container.addEventListener('change', function(el) {
 //update gallery based off urlsearchparams
 function tagInput() {
   const urlParams = new URLSearchParams(window.location.search);
+  // alert(window.location.search);
   var focusedimg = null;
 
   //exit early if no params
@@ -487,7 +499,7 @@ function tagInput() {
           tagsInclusive = false;
         }
         else {
-          filters.push(`${taggroup}_${ts[i]}`);
+          filters.push(`${taggroup}-_-${ts[i]}`);
         }
       } 
     }

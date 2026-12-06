@@ -82,7 +82,7 @@ function galleryGen() {
         imgdiv = `
 
         <div loading="lazy" tabindex="0"
-            class="galimg ${add_classes}" id="${id}"
+            class="galimg ${add_classes}" id="${id.replace(/\s+/g,'_')}"
             style="background-image: url('${thumburl}');"
             alt=" "
             onclick="callImage('${url}', this.id, this.getAttribute('alt'))"><div class="galdesc">
@@ -117,7 +117,7 @@ function galleryGen() {
 
 
     output.textContent = galimgHTML+`
-    
+
     </div>
 </div>`;
 
@@ -243,6 +243,7 @@ function generateArray(){
     var noCat = true;
     var tagBeforeCat = false;
     var unclosedCat = false;
+    var currentCat = 'uncat-_-';
 
     let output = document.getElementById("tag_highlight-content");
 
@@ -250,7 +251,7 @@ function generateArray(){
     var plaintextOrder = `<div id="gallery_tag_container">
                 
     <div class="tag_group">
-        <ul class="outergrouptag">
+        <ul class="outergrouptag" id="utility_tags">
             <li>
                 <input type="checkbox" tabindex="3" 
                 checked id="all_toggle" name="All works" class="maincheck" />
@@ -294,9 +295,10 @@ function generateArray(){
     <div class="tag_group">
 
         <h3>${currElement.value}</h3>
-        <ul class="outergrouptag">
+        <ul class="outergrouptag" id="${currElement.value.replace(/\s+/g,'_')}">
         `;
 
+            currentCat = currElement.value.replace(/\s+/g,'_')+'-_-';
             unclosedCat = true;
             if (firstCat) {
                 firstCat = false;
@@ -324,8 +326,8 @@ function generateArray(){
                 plaintextOrder += `
             <li>
                 <input type="checkbox" tabindex="3" 
-                checked id="${outerid}" name="${currElement.value}" class="maincheck" />
-                <label for="${outerid}">${currElement.value}</label>`;
+                checked id="${currentCat}${outerid}" name="${currElement.value}" class="maincheck" />
+                <label for="${currentCat}${outerid}">${currElement.value}</label>`;
 
 
                 let currNest = document.getElementById(order[i]).children[3];
@@ -337,8 +339,8 @@ function generateArray(){
                     subOrder += `
                     <li>
                         <input type="checkbox" tabindex="3" 
-                        checked id="${outerid}_${currNestedChild.replace(/\s+/g,'_')}" name="${currNestedChild}">
-                        <label for="${outerid}_${currNestedChild.replace(/\s+/g,'_')}">${currNestedChild}</label>
+                        checked id="${currentCat}${outerid}_${currNestedChild.replace(/\s+/g,'_')}" name="${currNestedChild}">
+                        <label for="${currentCat}${outerid}_${currNestedChild.replace(/\s+/g,'_')}">${currNestedChild}</label>
                     </li>`;
                 }
                 subOrder += `
@@ -352,8 +354,8 @@ function generateArray(){
                 plaintextOrder += `
             <li>       
                 <input type="checkbox" tabindex="3" 
-                checked id="${currElement.value.replace(/\s+/g,'_')}" name="${currElement.value}" class="maincheck" />
-                <label for="${currElement.value.replace(/\s+/g,'_')}">${currElement.value}</label>
+                checked id="${currentCat}${currElement.value.replace(/\s+/g,'_')}" name="${currElement.value}" class="maincheck" />
+                <label for="${currentCat}${currElement.value.replace(/\s+/g,'_')}">${currElement.value}</label>
             </li>
             `;
             }

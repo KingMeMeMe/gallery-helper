@@ -11,6 +11,7 @@
     grid-template-areas: "gallery_container gallery_tags";
     grid-template-columns: 2.5fr 1fr;
     column-gap: 10px;
+    width: 87.5%;
 
     margin: auto;
 
@@ -186,6 +187,7 @@
     border-image-slice: 30 fill;
     padding: 1em;
     filter: drop-shadow(3px 6px 1px #42312184);
+    height: fit-content;
 }
 .tag_group li {
     list-style-type: none;
@@ -249,12 +251,16 @@
     background-clip: padding-box;
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: scroll;
 
     border-style: solid;
     border-width: 1em 0.65em;
     border-image-slice: 33.495 20 33 22;
     border-image-repeat: round stretch;
+
+
+    background-color: rgb(247, 244, 239); 
+    background-clip: content-box; 
     
 }
 .galimg > h2, .galimg > h5, .galimg > p {
