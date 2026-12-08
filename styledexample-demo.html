@@ -58,7 +58,7 @@
         </div>
     </div>   
 
-    <body onload="tagInput()" style="background-color: rgb(255, 237, 217);">
+    <body style="background-color: rgb(255, 237, 217);">
 
         <div style="display:flex; filter: drop-shadow(5px 6px 2px #341a1155);">
             <link href="styledexample-gallerytag.css" rel="stylesheet">
@@ -68,57 +68,70 @@
                 
                 <div id="gallery_images_container">
                     <p id="no_tags_txt" style="display:none;">No matches!</p>
-                
+
                     <div loading="lazy" tabindex="0"
-                        class="galimg Journey_to_the_West Journey_to_the_West_Yao" id="demo_zbj"
-                        style="background-image: url('static/test_thumbs/thumbs/demo_zbj_thumb.png');"
+                        class="galimg Affiliation-_-Journey_to_the_West Affiliation-_-Journey_to_the_West_Yao Drawing_Software-_-Krita" id="demo_zbj"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_zbj_thumb.png'); background-color: #ea9758; background-position: center top"
+                        onMouseOver="this.style.backgroundColor='#cf6c30'"
+                        onMouseOut="this.style.backgroundColor='#ea9758'"
                         alt=" "
                         onclick="callImage('static/test_thumbs/demo_zbj.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                            <h2> demo_zbj </h2>
-                                            <h5>  </h5>
-                                            <p>   </p>
+                                            <h2> 猪八戒 </h2>
+                                            <h5> Zhu Bajie </h5>
+                                            <p> lorem oink ipsum oink etc etc etc and such </p>
                         </div>
                     </div>
 
                     <div loading="lazy" tabindex="0"
-                        class="galimg Journey_to_the_West Journey_to_the_West_Yao" id="demo_swk"
-                        style="background-image: url('static/test_thumbs/thumbs/demo_swk_thumb.png');"
+                        class="galimg Affiliation-_-Journey_to_the_West Affiliation-_-Journey_to_the_West_Yao Drawing_Software-_-Krita" id="demo_swk"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_swk_thumb.png'); background-color: #bbefa2; background-position: right top;"
+                        onMouseOver="this.style.backgroundColor='#61a044'"
+                        onMouseOut="this.style.backgroundColor='#bbefa2'"
                         alt=" "
                         onclick="callImage('static/test_thumbs/demo_swk.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                            <h2> demo_swk </h2>
-                                            <h5>  </h5>
-                                            <p>   </p>
+                                            <h2> 孙悟空 </h2>
+                                            <h5> Sun Wukong </h5>
+                                            <p> lorem oo oo ipsum aa aa etc etc etc and such </p>
                         </div>
+
+                        <div class="galstamp">
+                            <img src="static/multipage_stamp.png">
+                        </div>
+
                     </div>
             
                     <div loading="lazy" tabindex="0"
-                        class="galimg Journey_to_the_West Investiture_of_the_Gods" id="demo_lnz"
-                        style="background-image: url('static/test_thumbs/thumbs/demo_lnz_thumb.png');"
+                        class="galimg Affiliation-_-Journey_to_the_West Affiliation-_-Journey_to_the_West_Heaven Affiliation-_-Investiture_of_the_Gods Drawing_Software-_-Krita" id="demo_lnz"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_lnz_thumb.png'); background-color:#aeebff"
+                        onMouseOver="this.style.backgroundColor='#73bad2'"
+                        onMouseOut="this.style.backgroundColor='#aeebff'"
                         alt=" "
                         onclick="callImage('static/test_thumbs/demo_lnz.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                            <h2> demo_lnz </h2>
-                                            <h5>  </h5>
-                                            <p>   </p>
+                                            <h2> 李哪吒 </h2>
+                                            <h5> Li Nezha </h5>
+                                            <p> lorem goo goo ipsum ga ga etc etc etc and such </p>
                         </div>
                     </div>
             
                     <div loading="lazy" tabindex="0"
-                        class="galimg Investiture_of_the_Gods" id="demo_lzz"
-                        style="background-image: url('static/test_thumbs/thumbs/demo_lzz_thumb.png');"
+                        class="galimg Affiliation-_-Investiture_of_the_Gods Drawing_Software-_-Krita" id="demo_lzz"
+                        style="background-image: url('static/test_thumbs/thumbs/demo_lzz_thumb.png'); background-color: #e8d3f3; background-position: left top; "
+                        onMouseOver="this.style.backgroundColor='#9a67b6'"
+                        onMouseOut="this.style.backgroundColor='#e8d3f3'"
                         alt=" "
                         onclick="callImage('static/test_thumbs/demo_lzz.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                            <h2> demo_lzz </h2>
-                                            <h5>  </h5>
-                                            <p>   </p>
+                                            <h2> 雷震子 </h2>
+                                            <h5> Lei Zhenzi </h5>
+                                            <p> lorem caw ipsum caw etc etc etc and such </p>
                         </div>
                     </div>
-
-                            
-                </div>
+            
                     
-    
-                <div id="gallery_tag_container">
+                </div>
                 
+
+                <div id="gallery_tag_container">
+            
                     <div class="tag_group">
                         <ul class="outergrouptag" id="utility_tags">
                             <li>
@@ -144,31 +157,31 @@
                         
                             <li>
                                 <input type="checkbox" tabindex="3" 
-                                checked id="Journey_to_the_West" name="Journey to the West" class="maincheck" />
-                                <label for="Journey_to_the_West">Journey to the West</label>
+                                checked id="Affiliation-_-Journey_to_the_West" name="Journey to the West" class="maincheck" />
+                                <label for="Affiliation-_-Journey_to_the_West">Journey to the West</label>
                                 <ul class="innergrouptag">
                                     <li>
                                         <input type="checkbox" tabindex="3" 
-                                        checked id="Journey_to_the_West_Yao" name="Yao">
-                                        <label for="Journey_to_the_West_Yao">Yao</label>
+                                        checked id="Affiliation-_-Journey_to_the_West_Yao" name="Yao">
+                                        <label for="Affiliation-_-Journey_to_the_West_Yao">Yao</label>
                                     </li>
                                     <li>
                                         <input type="checkbox" tabindex="3" 
-                                        checked id="Journey_to_the_West_Heaven" name="Heaven">
-                                        <label for="Journey_to_the_West_Heaven">Heaven</label>
+                                        checked id="Affiliation-_-Journey_to_the_West_Heaven" name="Heaven">
+                                        <label for="Affiliation-_-Journey_to_the_West_Heaven">Heaven</label>
                                     </li>
                                     <li>
                                         <input type="checkbox" tabindex="3" 
-                                        checked id="Journey_to_the_West_Human" name="Human">
-                                        <label for="Journey_to_the_West_Human">Human</label>
+                                        checked id="Affiliation-_-Journey_to_the_West_Human" name="Human">
+                                        <label for="Affiliation-_-Journey_to_the_West_Human">Human</label>
                                     </li>
                                 </ul>
                             </li>
                             
                             <li>       
                                 <input type="checkbox" tabindex="3" 
-                                checked id="Investiture_of_the_Gods" name="Investiture of the Gods" class="maincheck" />
-                                <label for="Investiture_of_the_Gods">Investiture of the Gods</label>
+                                checked id="Affiliation-_-Investiture_of_the_Gods" name="Investiture of the Gods" class="maincheck" />
+                                <label for="Affiliation-_-Investiture_of_the_Gods">Investiture of the Gods</label>
                             </li>
                             
                     </div>
@@ -180,8 +193,8 @@
                         
                             <li>       
                                 <input type="checkbox" tabindex="3" 
-                                checked id="Krita" name="Krita" class="maincheck" />
-                                <label for="Krita">Krita</label>
+                                checked id="Drawing_Software-_-Krita" name="Krita" class="maincheck" />
+                                <label for="Drawing_Software-_-Krita">Krita</label>
                             </li>
                             
                         </ul>

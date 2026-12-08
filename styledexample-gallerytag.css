@@ -227,10 +227,10 @@
 }
 
 
-.Journey_to_the_West {
+.Affiliation-_-Journey_to_the_West {
     border-image: url("static/scroll_border_green.png");
 }
-.Investiture_of_the_Gods {
+.Affiliation-_-Investiture_of_the_Gods {
     border-image: url("static/scroll_border_purple.png");
 }
 
@@ -240,7 +240,7 @@
     display: inline-block;
 
     width: 12.5vw;
-    height: 12.5vw;
+    height: 16.5vw;
 
     transform-origin: center top;
     will-change: transform, width, height;
@@ -275,7 +275,7 @@
 /* https://scripted.neocities.org/images */
 .galimg:hover, .galimg:focus {
     width: 13vw;
-    height: 15vw;
+    height: 20vw;
 
     transform-origin: center top;
     will-change:transform, width, height;

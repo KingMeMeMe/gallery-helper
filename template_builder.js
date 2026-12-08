@@ -395,3 +395,15 @@ function downloadHTML(textarea, btn) {
     downloader.setAttribute("download", `${textarea}.html`)
 
 }
+
+function toggleHidden(block, closedIcon, openedIcon){
+    if (document.getElementById(closedIcon).style.display === 'inline'){
+        document.getElementById(closedIcon).style.display='none';
+        document.getElementById(block).style.display='block'; 
+        document.getElementById(openedIcon).style.display='inline';}
+    else {
+        document.getElementById(closedIcon).style.display='inline';
+        document.getElementById(block).style.display='none'; 
+        document.getElementById(openedIcon).style.display='none';
+        }
+}
