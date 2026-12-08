@@ -70,42 +70,57 @@
                     <p id="no_tags_txt" style="display:none;">No matches!</p>
 
                     <div loading="lazy" tabindex="0"
-                        class="galimg Affiliation-_-Journey_to_the_West Affiliation-_-Journey_to_the_West_Yao Drawing_Software-_-Krita" id="demo_zbj"
+                        class="galimg affiliation-_-xyj affiliation-_-xyj_yao software-_-krita" id="demo_zbj"
                         style="background-image: url('static/test_thumbs/thumbs/demo_zbj_thumb.png'); background-color: #ea9758; background-position: center top"
                         onMouseOver="this.style.backgroundColor='#cf6c30'"
                         onMouseOut="this.style.backgroundColor='#ea9758'"
-                        alt=" "
+                        alt="A simple illustration of Zhu Bajie, a light grey boar, against an orange background"
                         onclick="callImage('static/test_thumbs/demo_zbj.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
                                             <h2> 猪八戒 </h2>
                                             <h5> Zhu Bajie </h5>
                                             <p> lorem oink ipsum oink etc etc etc and such </p>
                         </div>
+
+                        <div class="galstamp">
+                            <img src="static/multipage_stamp.png" alt="This entry contains multiple files">
+                        </div>
+
+                        <img class="galimg_alt" src="static/test_thumbs/demo_pet.gif" data-btnlabel="Gif Demo" 
+                        alt="A gif of the same illustration of Zhu Bajie from the shoulders up, being squished and pet furiously by a human hand">
+
                     </div>
 
                     <div loading="lazy" tabindex="0"
-                        class="galimg Affiliation-_-Journey_to_the_West Affiliation-_-Journey_to_the_West_Yao Drawing_Software-_-Krita" id="demo_swk"
+                        class="galimg affiliation-_-xyj affiliation-_-xyj_yao software-_-krita" id="demo_swk"
                         style="background-image: url('static/test_thumbs/thumbs/demo_swk_thumb.png'); background-color: #bbefa2; background-position: right top;"
                         onMouseOver="this.style.backgroundColor='#61a044'"
                         onMouseOut="this.style.backgroundColor='#bbefa2'"
-                        alt=" "
+                        alt="A simple illustration of Sun Wukong, a dark brown monkey with a painted opera face"
                         onclick="callImage('static/test_thumbs/demo_swk.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
-                                            <h2> 孙悟空 </h2>
-                                            <h5> Sun Wukong </h5>
+                                            <h2> 孙悟空* </h2>
+                                            <h5> Sun Wukong* </h5>
                                             <p> lorem oo oo ipsum aa aa etc etc etc and such </p>
+                                            <p> *technically the video demo is the Six-Eared Macaque</p>
                         </div>
 
                         <div class="galstamp">
-                            <img src="static/multipage_stamp.png">
+                            <img src="static/multipage_stamp.png" alt="This entry contains multiple files">
                         </div>
 
+                        <video class="galimg_alt" src="static/test_thumbs/demo_lemh.mp4" data-btnlabel="Video Demo" 
+                        data-alt="A gif of the same illustration of Sun Wukong but flipped horizontally and redrawn with three ears where one was previously visible.
+                                    The explosion sound and gif from Deltarune plays behind him.">
+                        <source class="galimg_alt" src="static/test_thumbs/demo_zhuhou.pdf" data-btnlabel="PDF Demo">
+                        <source class="galimg_alt" src="https://kingmememe.github.io/gallery-helper/" data-btnlabel="Embed Demo (wow meta)">
+                       
                     </div>
             
                     <div loading="lazy" tabindex="0"
-                        class="galimg Affiliation-_-Journey_to_the_West Affiliation-_-Journey_to_the_West_Heaven Affiliation-_-Investiture_of_the_Gods Drawing_Software-_-Krita" id="demo_lnz"
+                        class="galimg affiliation-_-xyj affiliation-_-xyj_heaven affiliation-_-fsyy software-_-krita" id="demo_lnz"
                         style="background-image: url('static/test_thumbs/thumbs/demo_lnz_thumb.png'); background-color:#aeebff"
                         onMouseOver="this.style.backgroundColor='#73bad2'"
                         onMouseOut="this.style.backgroundColor='#aeebff'"
-                        alt=" "
+                        alt="A simple illustration of Li Nezha, a pale baby with twin buns clutching a flowing ribbon, against a blue background"
                         onclick="callImage('static/test_thumbs/demo_lnz.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
                                             <h2> 李哪吒 </h2>
                                             <h5> Li Nezha </h5>
@@ -114,11 +129,11 @@
                     </div>
             
                     <div loading="lazy" tabindex="0"
-                        class="galimg Affiliation-_-Investiture_of_the_Gods Drawing_Software-_-Krita" id="demo_lzz"
+                        class="galimg affiliation-_-fsyy software-_-krita" id="demo_lzz"
                         style="background-image: url('static/test_thumbs/thumbs/demo_lzz_thumb.png'); background-color: #e8d3f3; background-position: left top; "
                         onMouseOver="this.style.backgroundColor='#9a67b6'"
                         onMouseOut="this.style.backgroundColor='#e8d3f3'"
-                        alt=" "
+                        alt="A simple illustration of Lei Zhenzi, a bird-like blue man with orange hair carrying a staff, against a purple background"
                         onclick="callImage('static/test_thumbs/demo_lzz.png', this.id, this.getAttribute('alt'))"><div class="galdesc">
                                             <h2> 雷震子 </h2>
                                             <h5> Lei Zhenzi </h5>
@@ -153,35 +168,35 @@
                     <div class="tag_group">
                 
                         <h3>Affiliation</h3>
-                        <ul class="outergrouptag" id="Affiliation">
+                        <ul class="outergrouptag" id="affiliation">
                         
                             <li>
                                 <input type="checkbox" tabindex="3" 
-                                checked id="Affiliation-_-Journey_to_the_West" name="Journey to the West" class="maincheck" />
-                                <label for="Affiliation-_-Journey_to_the_West">Journey to the West</label>
+                                checked id="affiliation-_-xyj" name="Journey to the West" class="maincheck" />
+                                <label for="affiliation-_-xyj">Journey to the West</label>
                                 <ul class="innergrouptag">
                                     <li>
                                         <input type="checkbox" tabindex="3" 
-                                        checked id="Affiliation-_-Journey_to_the_West_Yao" name="Yao">
-                                        <label for="Affiliation-_-Journey_to_the_West_Yao">Yao</label>
+                                        checked id="affiliation-_-xyj_yao" name="Yao">
+                                        <label for="affiliation-_-xyj_yao">Yao</label>
                                     </li>
                                     <li>
                                         <input type="checkbox" tabindex="3" 
-                                        checked id="Affiliation-_-Journey_to_the_West_Heaven" name="Heaven">
-                                        <label for="Affiliation-_-Journey_to_the_West_Heaven">Heaven</label>
+                                        checked id="affiliation-_-xyj_heaven" name="Heaven">
+                                        <label for="affiliation-_-xyj_heaven">Heaven</label>
                                     </li>
                                     <li>
                                         <input type="checkbox" tabindex="3" 
-                                        checked id="Affiliation-_-Journey_to_the_West_Human" name="Human">
-                                        <label for="Affiliation-_-Journey_to_the_West_Human">Human</label>
+                                        checked id="affiliation-_-xyj_human" name="Human">
+                                        <label for="affiliation-_-xyj_human">Human</label>
                                     </li>
                                 </ul>
                             </li>
                             
                             <li>       
                                 <input type="checkbox" tabindex="3" 
-                                checked id="Affiliation-_-Investiture_of_the_Gods" name="Investiture of the Gods" class="maincheck" />
-                                <label for="Affiliation-_-Investiture_of_the_Gods">Investiture of the Gods</label>
+                                checked id="affiliation-_-fsyy" name="Investiture of the Gods" class="maincheck" />
+                                <label for="affiliation-_-fsyy">Investiture of the Gods</label>
                             </li>
                             
                     </div>
@@ -189,12 +204,12 @@
                     <div class="tag_group">
                 
                         <h3>Drawing Software</h3>
-                        <ul class="outergrouptag" id="Drawing_Software">
+                        <ul class="outergrouptag" id="software">
                         
                             <li>       
                                 <input type="checkbox" tabindex="3" 
-                                checked id="Drawing_Software-_-Krita" name="Krita" class="maincheck" />
-                                <label for="Drawing_Software-_-Krita">Krita</label>
+                                checked id="software-_-krita" name="Krita" class="maincheck" />
+                                <label for="software-_-krita">Krita</label>
                             </li>
                             
                         </ul>

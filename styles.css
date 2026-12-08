@@ -35,10 +35,10 @@ input[type="text"]{
 
 
 
-.downloadBtn{
+.downloadBtn, a{
     text-decoration: none;
 }
-.downloadBtn:visited{
+.downloadBtn:visited, a{
     color:#361204;
 }
 .copyBtn:hover, .downloadBtn:hover, .delete:hover, a:hover {
