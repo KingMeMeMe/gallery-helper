@@ -85,7 +85,8 @@ function loaded() {
 
 function createImgDiv(filetyp, imgsrc, imgalt) {
     let imgdiv = null;
-    if ((filetyp == 'png') || (filetyp == 'jpg') || (filetyp == 'jpeg') || (filetyp == 'gif')) {
+    if ((filetyp == 'png') || (filetyp == 'jpg') || (filetyp == 'jpeg') 
+    || (filetyp == 'gif') || (filetyp == 'webp') || (filetyp == 'tiff')) {
       imgdiv = document.createElement("img");
       imgdiv.setAttribute('onload', 'loaded();');
     }
@@ -102,6 +103,13 @@ function createImgDiv(filetyp, imgsrc, imgalt) {
       imgdiv.setAttribute('type', `video/${filetyp}`);
       imgdiv.controls = "controls";
       imgdiv.setAttribute('onload', 'loaded();');
+    }
+    else if ((filetyp == 'mp3') || (filetyp == 'wav') || (filetyp == 'ogg')
+      || (filetyp == 'opus') || (filetyp == 'mpeg')) {
+      imgdiv = document.createElement("audio");
+      imgdiv.setAttribute('type', `sound/${filetyp}`);
+      imgdiv.controls = "controls";
+      imgdiv.setAttribute('canplay', 'load();');
     }
     else {
       imgdiv = document.createElement("iframe");

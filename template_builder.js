@@ -85,7 +85,8 @@ function galleryGen() {
             class="galimg ${add_classes}" id="${id.replace(/\s+/g,'_')}"
             style="background-image: url('${thumburl}');"
             alt=" "
-            onclick="callImage('${url}', this.id, this.getAttribute('alt'))"><div class="galdesc">
+            data-alt=" "
+            onclick="callImage('${url}', this.id, this.getAttribute('data-alt'))"><div class="galdesc">
                                 <h2> ${id} </h2>
                                 <h5>  </h5>
                                 <p>   </p>

@@ -110,7 +110,7 @@
                     <form id="galimg_gen">
 
                     <h2 style="margin-bottom:-0.05em;">Gallery Entry HTML Generator</h2>
-                    <i style="font-size:smaller">Currently supports: png/jpg/gif, pdf, mp4/mov, external links </i>
+                    <i style="font-size:smaller">Currently supports: png/jpg/gif/webp/tiff, pdf, mp4/mov, mp3/wav/ogg/opus, external links </i>
                     <br>
                         <div style="display:flex; column-gap: 1em;">
                             <div>
@@ -209,7 +209,8 @@
                 <pre><code class="language-html">&lt;div loading="lazy" tabindex="0"
         class="galimg [additional classes here]" id="[id here]"
         style="background-image: url([thumbnail url here]);"
-        alt="[alt text for main entry here]"
+        alt="[alt text for thumbnail here]"
+        data-alt="[alt text for main entry here]"
         onclick="callImage([main entry url here], this.id, this.getAttribute('alt'))"&gt;&lt;div class="galdesc"&gt;
                             &lt;h2&gt; [title here]          &lt;/h2&gt;
                             &lt;h5&gt; [subtitle here]       &lt;/h5&gt;
@@ -250,7 +251,7 @@
 
                         <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
                             <p id="gallerystamp_explanation"><u><b>Gallery Stamps, <code class="language-html" style="border:none">"galstamp"</code> </b></u></p>
-                            <p>The gallery stamps are seen in <b><u>lines 13-17</u></b> in the above code block.
+                            <p>The gallery stamps are seen in <b><u>lines 14-18</u></b> in the above code block.
                             <br>
                             Their purpose is to serve as a quick visual indicator of some trait, so users can tell from at a glance of your thumbnails. 
                             For example, you could use these to indicate newly added entries, your personal favorites, or maybe entries that are disappearing soon for whatever reason.</p>
@@ -269,7 +270,7 @@
                         <br>
                         <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
                             <p id="entryalternates_explanation"><u><b>Entry Alternates, <code class="language-html" style="border:none">"galimg_alt"</code> </b></u></p>
-                            <p>The entry alternates are seen in <b><u>lines 19-22</u></b> in the above code block.
+                            <p>The entry alternates are seen in <b><u>lines 20-23</u></b> in the above code block.
                             <br>
                             Their purpose is to showcase an alternate file categorized under the same entry for organizational purposes.
                             For example, you could show work-in-progress pics, multiple angles of a 3D model, renders alongside a 3D viewer, alternate costumes for a reference sheet, still shots for an animation.</p>
@@ -341,11 +342,17 @@
 
                             <li> <b>Line 4</b> 
                                 <ul>
-                                    <li>The <code class="language-html" style="border:none">alt</code>  attribute stores the alt text for the main entry file.</li>
+                                    <li>The <code class="language-html" style="border:none">alt</code>  attribute stores the alt text for the thumbnail.</li>
                                 </ul>
                             </li>
 
                             <li> <b>Line 5</b> 
+                                <ul>
+                                    <li>The <code class="language-html" style="border:none">data-alt</code>  attribute stores the alt text for the main entry file.</li>
+                                </ul>
+                            </li>
+
+                            <li> <b>Line 6</b> 
                                 <ul>
                                     <li>The <code class="language-html" style="border:none">onclick</code>  attribute takes the source of the main entry file, the entry's <code class="language-html" style="border:none">id</code> attribute, and the entry's <code class="language-html" style="border:none">alt</code> attribute, so that all three can be used to display the image in-focus. 
                                     <br>
@@ -362,7 +369,7 @@
                             </li>
 
 
-                            <li> <b>Line 6-8</b> 
+                            <li> <b>Line 7-9</b> 
                                 <ul>
                                     <li>These lines store the description associated with the entry.</li>
                                     <li>You're not limited to the default <code class="language-html" style="border:none">h2, h5, p</code> tags included in the code. 
@@ -370,25 +377,25 @@
                                 </ul>
                             </li>
 
-                            <li> <b>Line 9</b> 
+                            <li> <b>Line 10</b> 
                                 <ul>
                                     <li>This line closes the <code class="language-html" style="border:none">&lt;div class="galdesc"&gt;</code>.</li>
                                 </ul>
                             </li>
 
-                            <li> <b>Lines 13-17</b> 
+                            <li> <b>Lines 14-18</b> 
                                 <ul>
                                     <li>These line store the <code class="language-html" style="border:none">&lt;galstamp&gt;</code> class gallery stamps, which are discussed <a href="#gallerystamp_explanation" onclick="document.getElementById('extra_click').click()">in the above tab.</a></li>
                                 </ul>
                             </li>
 
-                            <li> <b>Lines 19-22</b> 
+                            <li> <b>Lines 20-23</b> 
                                 <ul>
                                     <li>These line store the <code class="language-html" style="border:none">&lt;galimg_alt&gt;</code> class entry alternates, which are discussed <a href="#entryalternates_explanation" onclick="document.getElementById('extra_click').click()">in the above tab.</a></li>
                                 </ul>
                             </li>
 
-                            <li> <b>Line 25</b> 
+                            <li> <b>Line 26</b> 
                                 <ul>
                                     <li>This line closes off the whole div.</li>
                                 </ul>
