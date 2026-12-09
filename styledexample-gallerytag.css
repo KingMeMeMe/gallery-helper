@@ -181,6 +181,8 @@
 
 /* These rules style the checkboxes */
 #gallery_tag_container {
+    grid-area: gallery_tags;
+
     border-style: solid;
     border-width: 1.5em;
     border-image: url("static/paper_border.png");
@@ -214,6 +216,8 @@
 /* This holds all the galimgs in a grid that fits as many images in a row as it can */
 /* It's responsive and adjusts based off the width of the browser */
 #gallery_images_container {
+    grid-area: gallery_container;
+
     margin: 1em 1em;
 
     display:grid;

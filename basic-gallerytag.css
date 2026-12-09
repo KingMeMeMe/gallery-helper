@@ -2,7 +2,7 @@
 /* By default, it positions them next to each other in a 2.5:1 ratio */
 #gallery_container {
     display:grid;
-    grid-template-areas: "gallery_container gallery_tags";
+    grid-template-areas: "gallery_container gallery_tags ";
     grid-template-columns: 2.5fr 1fr;
     column-gap: 10px;
 
@@ -179,6 +179,9 @@
 
 
 /* These rules style the checkboxes */
+#gallery_tag_container {
+    grid-area: gallery_tags;
+}
 .tag_group li {
     list-style-type: none;
     margin: 0;
@@ -204,6 +207,8 @@
 /* This holds all the galimgs in a grid that fits as many images in a row as it can */
 /* It's responsive and adjusts based off the width of the browser */
 #gallery_images_container {
+    grid-area: gallery_container;
+    
     margin: 1em 1em;
 
     display:grid;

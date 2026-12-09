@@ -64,7 +64,82 @@
             <link href="styledexample-gallerytag.css" rel="stylesheet">
 
             <div id="gallery_container" class="swing">
+                <div id="gallery_tag_container">
+
+                    <p aria-live="polite"><b>Matches: </b><span id="matchinggalelt_count"></span></p>
+
+                    <hr>
+            
+                    <div class="tag_group" style="margin-top:1em">
+                        <ul class="outergrouptag" id="utility_tags">
+                            <li>
+                                <input type="checkbox" tabindex="3" 
+                                checked id="all_toggle" name="All works" class="maincheck" />
+                                <label for="all_toggle" >SHOW ALL</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" tabindex="3" 
+                                checked id="inclusive_toggle" name="Inclusive tags" class="maincheck"  />
+                                <label for="inclusive_toggle" > Inclusive tags</label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <hr>
+                    
+                            
+                    <div class="tag_group">
                 
+                        <h3>Affiliation</h3>
+                        <ul class="outergrouptag" id="affiliation">
+                        
+                            <li class="groupcheck">
+                                <input type="checkbox" tabindex="3" 
+                                checked id="affiliation-_-xyj" name="Journey to the West" class="maincheck" />
+                                <label for="affiliation-_-xyj">Journey to the West</label>
+                                <ul class="innergrouptag">
+                                    <li>
+                                        <input type="checkbox" tabindex="3" 
+                                        checked id="affiliation-_-xyj_yao" name="Yao">
+                                        <label for="affiliation-_-xyj_yao">Yao</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" tabindex="3" 
+                                        checked id="affiliation-_-xyj_heaven" name="Heaven">
+                                        <label for="affiliation-_-xyj_heaven">Heaven</label>
+                                    </li>
+                                    <li>
+                                        <input type="checkbox" tabindex="3" 
+                                        checked id="affiliation-_-xyj_human" name="Human">
+                                        <label for="affiliation-_-xyj_human">Human</label>
+                                    </li>
+                                </ul>
+                            </li>
+                            
+                            <li>       
+                                <input type="checkbox" tabindex="3" 
+                                checked id="affiliation-_-fsyy" name="Investiture of the Gods" class="maincheck" />
+                                <label for="affiliation-_-fsyy">Investiture of the Gods</label>
+                            </li>
+                            
+                    </div>
+                            
+                    <div class="tag_group">
+                
+                        <h3>Drawing Software</h3>
+                        <ul class="outergrouptag" id="software">
+                        
+                            <li>       
+                                <input type="checkbox" tabindex="3" 
+                                checked id="software-_-krita" name="Krita" class="maincheck" />
+                                <label for="software-_-krita">Krita</label>
+                            </li>
+                            
+                        </ul>
+                
+                    </div>
+                
+                </div>
                 
                 <div id="gallery_images_container">
                     <p id="no_tags_txt" style="display:none;">No matches!</p>
@@ -149,80 +224,6 @@
                     </div>
             
                     
-                </div>
-                
-
-                <div id="gallery_tag_container">
-            
-                    <div class="tag_group">
-                        <ul class="outergrouptag" id="utility_tags">
-                            <li>
-                                <input type="checkbox" tabindex="3" 
-                                checked id="all_toggle" name="All works" class="maincheck" />
-                                <label for="all_toggle" >SHOW ALL</label>
-                            </li>
-                            <li>
-                                <input type="checkbox" tabindex="3" 
-                                checked id="inclusive_toggle" name="Inclusive tags" class="maincheck"  />
-                                <label for="inclusive_toggle" > Inclusive tags</label>
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <hr>
-                    
-                            
-                    <div class="tag_group">
-                
-                        <h3>Affiliation</h3>
-                        <ul class="outergrouptag" id="affiliation">
-                        
-                            <li>
-                                <input type="checkbox" tabindex="3" 
-                                checked id="affiliation-_-xyj" name="Journey to the West" class="maincheck" />
-                                <label for="affiliation-_-xyj">Journey to the West</label>
-                                <ul class="innergrouptag">
-                                    <li>
-                                        <input type="checkbox" tabindex="3" 
-                                        checked id="affiliation-_-xyj_yao" name="Yao">
-                                        <label for="affiliation-_-xyj_yao">Yao</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" tabindex="3" 
-                                        checked id="affiliation-_-xyj_heaven" name="Heaven">
-                                        <label for="affiliation-_-xyj_heaven">Heaven</label>
-                                    </li>
-                                    <li>
-                                        <input type="checkbox" tabindex="3" 
-                                        checked id="affiliation-_-xyj_human" name="Human">
-                                        <label for="affiliation-_-xyj_human">Human</label>
-                                    </li>
-                                </ul>
-                            </li>
-                            
-                            <li>       
-                                <input type="checkbox" tabindex="3" 
-                                checked id="affiliation-_-fsyy" name="Investiture of the Gods" class="maincheck" />
-                                <label for="affiliation-_-fsyy">Investiture of the Gods</label>
-                            </li>
-                            
-                    </div>
-                            
-                    <div class="tag_group">
-                
-                        <h3>Drawing Software</h3>
-                        <ul class="outergrouptag" id="software">
-                        
-                            <li>       
-                                <input type="checkbox" tabindex="3" 
-                                checked id="software-_-krita" name="Krita" class="maincheck" />
-                                <label for="software-_-krita">Krita</label>
-                            </li>
-                            
-                        </ul>
-                
-                    </div>
-                
                 </div>
 
                 <p>Using <a href="styledexample-gallerytag.css" target="_blank" style="color: rgba(137, 54, 23, 0.822);">styledexample-gallerytag.css</a>

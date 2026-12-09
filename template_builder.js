@@ -250,8 +250,12 @@ function generateArray(){
 
     var order = sortable.toArray();
     var plaintextOrder = `<div id="gallery_tag_container">
-                
-    <div class="tag_group">
+
+    <p aria-live="polite"><b>Matches: </b><span id="matchinggalelt_count"></span></p>
+
+    <hr>
+
+    <div class="tag_group" style="margin-top:1em">
         <ul class="outergrouptag" id="utility_tags">
             <li>
                 <input type="checkbox" tabindex="3" 
@@ -325,7 +329,7 @@ function generateArray(){
                 var outerid = currElement.value.replace(/\s+/g,'_')
 
                 plaintextOrder += `
-            <li>
+            <li class="groupcheck">
                 <input type="checkbox" tabindex="3" 
                 checked id="${currentCat}${outerid}" name="${currElement.value}" class="maincheck" />
                 <label for="${currentCat}${outerid}">${currElement.value}</label>`;

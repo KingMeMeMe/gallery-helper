@@ -6,6 +6,9 @@
 
 //set up filters for search params
 //also load image and tags based off existing params
+//and initialize matching element count to be total number of entries
+const matchinggalelt_count = document.getElementById('matchinggalelt_count');
+
 var blank_filters = {};
 window.onload = function() {
   var f = document.getElementsByClassName('outergrouptag');
@@ -17,6 +20,8 @@ window.onload = function() {
   }
 
   tagInput();
+
+  matchinggalelt_count.innerHTML = document.getElementById('gallery_images_container').getElementsByClassName('galimg').length;  
   
 }
 
@@ -431,6 +436,10 @@ function updateGal() {
     document.getElementById('no_tags_txt').style.display="none";
 
     window.history.replaceState(null, '', window.location.origin + window.location.pathname);
+
+    if (matchinggalelt_count.innerHTML != `${allcontent.length}`){
+      matchinggalelt_count.innerHTML = allcontent.length;
+    }
   }
 
 
@@ -440,6 +449,10 @@ function updateGal() {
     for (var i = 0; i < allcontent.length; i ++) {allcontent[i].style.display = 'none';}
 
     window.history.replaceState(null, '', window.location.origin + window.location.pathname);
+
+    if (matchinggalelt_count.innerHTML != '0') {
+      matchinggalelt_count.innerHTML = 0;
+    }
   }
 
 
@@ -479,6 +492,10 @@ function updateGal() {
     }
     if (wantedcontent.length == 0) {
       document.getElementById('no_tags_txt').style.display="inline";
+    }
+
+    if (matchinggalelt_count.innerHTML != `${wantedcontent.length}`){
+      matchinggalelt_count.innerHTML = wantedcontent.length;
     }
     
     
