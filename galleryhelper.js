@@ -83,7 +83,7 @@ function loaded() {
   
 }
 
-function createImgDiv(filetyp, imgsrc, imgalt) {
+function createImgDiv(filetyp, imgsrc, imgalt, tracksrc, albumartsrc) {
     let imgdiv = null;
     if ((filetyp == 'png') || (filetyp == 'jpg') || (filetyp == 'jpeg') 
     || (filetyp == 'gif') || (filetyp == 'webp') || (filetyp == 'tiff')) {
@@ -106,16 +106,51 @@ function createImgDiv(filetyp, imgsrc, imgalt) {
     }
     else if ((filetyp == 'mp3') || (filetyp == 'wav') || (filetyp == 'ogg')
       || (filetyp == 'opus') || (filetyp == 'mpeg')) {
-      imgdiv = document.createElement("audio");
-      imgdiv.setAttribute('type', `sound/${filetyp}`);
-      imgdiv.controls = "controls";
-      imgdiv.setAttribute('canplay', 'load();');
+
+      if (albumartsrc === undefined) {
+        imgdiv = document.createElement("audio");
+        imgdiv.setAttribute('type', `sound/${filetyp}`);
+        imgdiv.controls = "controls";
+        imgdiv.setAttribute('canplay', 'loaded();');
+      }
+      else {
+        imgdiv = document.createElement("div");
+
+        let albumart = document.createElement("img");
+        albumart.src = albumartsrc;
+        albumart.style.width = "50vw";
+
+        let albumaudio = document.createElement("audio");
+        albumaudio.setAttribute('type', `sound/${filetyp}`);
+        albumaudio.controls = "controls";
+        albumaudio.setAttribute('canplay', 'loaded();');
+        albumaudio.src = imgsrc;
+        albumaudio.style.position = "absolute";
+        albumaudio.style.transform = "translate(-50%)";
+        albumaudio.style.left = "50%";
+        albumaudio.style.bottom = "0";
+        albumaudio.style.width = "50vw";
+        albumaudio.style.zIndex = "2";
+
+        imgdiv.appendChild(albumart);
+        imgdiv.appendChild(albumaudio);
+        imgdiv.setAttribute('src', imgsrc)
+      }
+
+      
     }
     else {
       imgdiv = document.createElement("iframe");
       imgdiv.style.width = '90vw';
       imgdiv.style.height = '95vh';
       imgdiv.setAttribute('onload', 'this.contentWindow.focus(); loaded();');
+    }
+
+    //TextTrack support for video/audio
+    if (tracksrc != undefined){
+      let track = document.createElement("track");
+      track.src = tracksrc;
+      imgdiv.appendChild(track);
     }
 
     imgdiv.src = imgsrc;
@@ -125,7 +160,7 @@ function createImgDiv(filetyp, imgsrc, imgalt) {
     return imgdiv;
 }
 
-function switchImage(newtyp, imgsrc, imgalt) {
+function switchImage(newtyp, imgsrc, imgalt, tracksrc, albumartsrc) {
   loader.style.display = 'flex';
 
   let elementRemoved = document.getElementById('displayed-image');
@@ -135,7 +170,7 @@ function switchImage(newtyp, imgsrc, imgalt) {
   if ((currenttyp < newtyp) || (currenttyp > newtyp)) {
     elementRemoved.parentNode.removeChild(elementRemoved);
 
-    imageview.appendChild(createImgDiv(newtyp, imgsrc, imgalt));
+    imageview.appendChild(createImgDiv(newtyp, imgsrc, imgalt, tracksrc, albumartsrc));
   } 
   else {
     document.getElementById('displayed-image').src = imgsrc;
@@ -144,7 +179,7 @@ function switchImage(newtyp, imgsrc, imgalt) {
 
 }
 
-function showAlt(newbtnid, imgsrc, imgalt) {
+function showAlt(newbtnid, imgsrc, imgalt, tracksrc, albumartsrc) {
   let prevfocus = altimgbtncontainer.getElementsByClassName('img-selected')[0];
   prevfocus.classList.remove('img-selected');
   
@@ -152,7 +187,7 @@ function showAlt(newbtnid, imgsrc, imgalt) {
   newfocus.classList.add('img-selected');
 
   let extensionpos = imgsrc.lastIndexOf('.')+1
-  switchImage(imgsrc.substring(extensionpos), imgsrc, imgalt);
+  switchImage(imgsrc.substring(extensionpos), imgsrc, imgalt, tracksrc, albumartsrc);
 }
 
 function allHidden(imgid, prevnext) {
@@ -178,7 +213,7 @@ function allHidden(imgid, prevnext) {
   return true;
 }
 
-function createAltImgs(currentimg, imgsrc, imgalt) {
+function createAltImgs(currentimg, imgsrc, imgalt, tracksrc, albumartsrc) {
   let altimgs = currentimg.getElementsByClassName('galimg_alt');
   if (altimgs.length > 0) {
 
@@ -192,7 +227,7 @@ function createAltImgs(currentimg, imgsrc, imgalt) {
       origimgbtn.innerHTML = "Main Image";
     }
 
-    origimgbtn.setAttribute('onclick', `showAlt('altimgbtn_main', '${imgsrc}', '${imgalt}')`);
+    origimgbtn.setAttribute('onclick', `showAlt('altimgbtn_main', '${imgsrc}', '${imgalt}', '${tracksrc}', '${albumartsrc}')`);
 
     altimgbtncontainer.appendChild(origimgbtn);
 
@@ -207,17 +242,16 @@ function createAltImgs(currentimg, imgsrc, imgalt) {
       else {
         altimgbtn.innerHTML = `Alt #${num}`;
       }
-
-      let alt_text = altimgs[i].getAttribute('alt');
-      if (alt_text === undefined){
-        alt_text = altimgs[i].dataset.alt;
-        
-        if (alt_text === undefined){
-          alt_text = "alt text unavailable"
-        }
+      
+      let alt_text = altimgs[i].dataset.alt;
+      if (!(altimgs[i].dataset.hasOwnProperty('alt'))){
+        alt_text = altimgs[i].alt;
       }
-
-      altimgbtn.setAttribute('onclick', `showAlt('altimgbtn_${num}', '${altimgs[i].src}', '${altimgs[i].getAttribute('alt')}')`);
+      // alert(alt_text)
+      let track = altimgs[i].dataset.tracksrc;
+      let album = altimgs[i].dataset.albumartsrc;
+      
+      altimgbtn.setAttribute('onclick', `showAlt('altimgbtn_${num}', '${altimgs[i].src}', '${alt_text}', '${track}', '${album}')`);
 
       altimgbtncontainer.appendChild(altimgbtn);
     }
@@ -236,13 +270,13 @@ function callImage(imgsrc, imgid, imgalt) {
 
   //set current image
   let extensionpos = imgsrc.lastIndexOf('.')+1
-  imageview.appendChild(createImgDiv(imgsrc.substring(extensionpos), imgsrc, imgalt));
+  imageview.appendChild(createImgDiv(imgsrc.substring(extensionpos), imgsrc, imgalt, currentimg.dataset.tracksrc, currentimg.dataset.albumartsrc));
 
   //set current blurb
   infoblurb.innerHTML = currentimg.firstChild.innerHTML;
 
   //set up alternate images
-  createAltImgs(currentimg, imgsrc, imgalt);
+  createAltImgs(currentimg, imgsrc, imgalt, currentimg.dataset.tracksrc, currentimg.dataset.albumartsrc);
   
   //make overlay visible
   imageview.style.display = 'flex';
@@ -353,13 +387,13 @@ function prevnext(btn) {
   //get and set img src
   let onclick = goalimg.getAttribute('onclick').toString();
   let newimgsrc = onclick.split("callImage('")[1].split("'")[0];
-  let newimgalt = goalimg.getAttribute('alt');
+  let newimgalt = goalimg.dataset.alt;
 
   let extensionpos = newimgsrc.lastIndexOf('.')+1
   let newtyp = newimgsrc.substring(extensionpos);
-  switchImage(newtyp, newimgsrc, newimgalt);
+  switchImage(newtyp, newimgsrc, newimgalt,  goalimg.dataset.tracksrc, goalimg.dataset.albumartsrc);
 
-  createAltImgs(document.getElementById(currentimg_id), newimgsrc, newimgalt);
+  createAltImgs(document.getElementById(currentimg_id), newimgsrc, newimgalt, goalimg.dataset.tracksrc, goalimg.dataset.albumartsrc);
 
   //display relevant blurb
   infoblurb.innerHTML = goalimg.firstChild.innerHTML;

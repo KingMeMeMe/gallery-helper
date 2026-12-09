@@ -227,8 +227,11 @@
         
                 &lt;img class="galimg_alt" alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
                 &lt;source class="galimg_alt" data-alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
-                &lt;video class="galimg_alt" data-alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
                 &lt;iframe class="galimg_alt" data-alt="[alt text here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+                &lt;video class="galimg_alt" data-alt="[alt text here]" data-tracksrc="[url here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+                &lt;audio class="galimg_alt" data-alt="[alt text here]" data-tracksrc="[url here]" 
+                    data-albumartsrc="[url here]" src="[url here]" data-btnlabel="[button label here]"&gt;
+    
                 ...
 
     &lt;/div&gt; &lt;!-- &#8592; Except for this. This is included because it closes the whole div. --&gt;</code></pre>
@@ -270,7 +273,7 @@
                         <br>
                         <div style="background-color: rgba(232, 208, 191, 0.323); padding: 0.5em 1em; margin: 0.25em;">
                             <p id="entryalternates_explanation"><u><b>Entry Alternates, <code class="language-html" style="border:none">"galimg_alt"</code> </b></u></p>
-                            <p>The entry alternates are seen in <b><u>lines 20-23</u></b> in the above code block.
+                            <p>The entry alternates are seen in <b><u>lines 20-25</u></b> in the above code block.
                             <br>
                             Their purpose is to showcase an alternate file categorized under the same entry for organizational purposes.
                             For example, you could show work-in-progress pics, multiple angles of a 3D model, renders alongside a 3D viewer, alternate costumes for a reference sheet, still shots for an animation.</p>
@@ -289,10 +292,13 @@
                                 Additionally, the CSS may need to be adjusted to ensure all entry alternate buttons remain visible and clickable. </p>
 
                             <p>
-                                
                                 Add your file url and alt text into the "galimg_alt" tag and you should be good to go. 
                                 Optionally, you can title the button used to switch to the entry alternate using "data-btnlabel" (also supported for naming the button to switch to the main entry). 
                                 If the button is not named, by default the main entry's button will read "Main Image" and the entry alternates' buttons will read "Alt #[number]".
+                            </p>
+                            <p>
+                                Video and audio files can also specify a "data-tracksrc" which will add a TextTrack to the file upon being called. 
+                                An audio file can also specify a "data-albumartsrc" which will display atop the file upon being called.
                             </p>
 
                         </div>
@@ -389,13 +395,13 @@
                                 </ul>
                             </li>
 
-                            <li> <b>Lines 20-23</b> 
+                            <li> <b>Lines 20-25</b> 
                                 <ul>
                                     <li>These line store the <code class="language-html" style="border:none">&lt;galimg_alt&gt;</code> class entry alternates, which are discussed <a href="#entryalternates_explanation" onclick="document.getElementById('extra_click').click()">in the above tab.</a></li>
                                 </ul>
                             </li>
 
-                            <li> <b>Line 26</b> 
+                            <li> <b>Line 27</b> 
                                 <ul>
                                     <li>This line closes off the whole div.</li>
                                 </ul>
