@@ -15,13 +15,15 @@ function galleryGen() {
     let galimgHTML = `<div id="image-view"  style="border:none;"> 
     <div id="gal-btn-container">
         <div id="prev-nxt-container">
-           <div id="prev-btn">Prev</div><div id="next-btn">Next</div> 
+            <div id="prev-btn" role="button" aria-label="Previous">Prev</div>
+            <div id="next-btn" role="button" aria-label="Next">Next</div> 
         </div>
-        <div id="x-btn" onclick="removeimage()"> X </div>
+        <div id="x-btn" onclick="removeimage()" role="button" aria-label="Exit Entry"> X </div>
     </div>
     <div id="alt-image-btn-container"></div>
     <div id="image-view-info-container" style="bottom: -43vh;">
-        <div id="image-view-info-btn" onclick="toggleInfo()">Details</div>
+        <div id="image-view-info-btn" onclick="toggleInfo(), playSound('paper_rustle_sound')"
+        role="button" aria-label="Details">Details</div>
         <div id="image-view-info"></div>
     </div>
 </div>   

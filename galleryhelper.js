@@ -233,6 +233,9 @@ function createAltImgs(currentimg, imgsrc, imgalt, tracksrc, albumartsrc) {
     }
 
     origimgbtn.setAttribute('onclick', `showAlt('altimgbtn_main', '${imgsrc}', '${imgalt}', '${tracksrc}', '${albumartsrc}')`);
+    origimgbtn.setAttribute('aria-label', `${origimgbtn.innerHTML} (${imgsrc.substring(imgsrc.lastIndexOf('.')+1).toUpperCase()})`);
+    origimgbtn.setAttribute('role','button');
+
 
     altimgbtncontainer.appendChild(origimgbtn);
 
@@ -257,6 +260,10 @@ function createAltImgs(currentimg, imgsrc, imgalt, tracksrc, albumartsrc) {
       let album = altimgs[i].dataset.albumartsrc;
       
       altimgbtn.setAttribute('onclick', `showAlt('altimgbtn_${num}', '${altimgs[i].src}', '${alt_text}', '${track}', '${album}')`);
+
+      let extensionpos = altimgs[i].src.lastIndexOf('.')+1
+      altimgbtn.setAttribute('aria-label', `${altimgbtn.innerHTML} (${altimgs[i].src.substring(extensionpos).toUpperCase()})`);
+      altimgbtn.setAttribute('role','button');
 
       altimgbtncontainer.appendChild(altimgbtn);
     }
