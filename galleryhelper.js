@@ -255,7 +255,7 @@ function createAltImgs(currentimg, imgsrc, imgalt, tracksrc, albumartsrc) {
       if (!(altimgs[i].dataset.hasOwnProperty('alt'))){
         alt_text = altimgs[i].alt;
       }
-      // alert(alt_text)
+      
       let track = altimgs[i].dataset.tracksrc;
       let album = altimgs[i].dataset.albumartsrc;
       
@@ -294,10 +294,10 @@ function callImage(imgsrc, imgid, imgalt) {
   imageview.style.display = 'flex';
 
   //check if there are images before or after
-  if ((currentimg.previousElementSibling.previousElementSibling == null) || (allHidden(currentimg_id, 'prev'))) {
+  if ((currentimg.previousElementSibling.previousElementSibling == null) || !(currentimg.previousElementSibling.previousElementSibling.classList.contains('galimg')) || (allHidden(currentimg_id, 'prev'))) {
     prevbtn.style.display = 'none';
   }
-  if ((currentimg.nextElementSibling == null) || (allHidden(currentimg_id, 'next'))) {
+  if ((currentimg.nextElementSibling == null) || !(currentimg.nextElementSibling.classList.contains('galimg')) || (allHidden(currentimg_id, 'next'))) {
     nextbtn.style.display = 'none';
   }
 
@@ -372,7 +372,7 @@ function prevnext(btn) {
     currentimg_id = goalimg.id;
 
     //hide nexbtn if no element exists before
-    if ((goalimg.previousElementSibling.previousElementSibling == null) || (allHidden(goalimg.id, 'prev'))) {
+    if ((goalimg.previousElementSibling.previousElementSibling == null) || !(goalimg.previousElementSibling.previousElementSibling.classList.contains('galimg')) || (allHidden(goalimg.id, 'prev'))) {
       prevbtn.style.display = 'none';
     }
   }
@@ -391,7 +391,7 @@ function prevnext(btn) {
     currentimg_id = goalimg.id;
 
     //hide nextbtn if no element exists after
-    if ((goalimg.nextElementSibling == null) || (allHidden(goalimg.id, 'next'))) {
+    if ((goalimg.nextElementSibling == null) || !(goalimg.nextElementSibling.classList.contains('galimg')) || (allHidden(goalimg.id, 'next'))) {
       nextbtn.style.display = 'none';
     }
   }
