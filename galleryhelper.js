@@ -294,7 +294,7 @@ function callImage(imgsrc, imgid, imgalt) {
   imageview.style.display = 'flex';
 
   //check if there are images before or after
-  if ((currentimg.previousElementSibling.previousElementSibling == null) || !(currentimg.previousElementSibling.previousElementSibling.classList.contains('galimg')) || (allHidden(currentimg_id, 'prev'))) {
+  if ((currentimg.previousElementSibling.previousElementSibling == null) || !(currentimg.previousElementSibling.classList.contains('galimg')) || (allHidden(currentimg_id, 'prev'))) {
     prevbtn.style.display = 'none';
   }
   if ((currentimg.nextElementSibling == null) || !(currentimg.nextElementSibling.classList.contains('galimg')) || (allHidden(currentimg_id, 'next'))) {
@@ -372,7 +372,7 @@ function prevnext(btn) {
     currentimg_id = goalimg.id;
 
     //hide nexbtn if no element exists before
-    if ((goalimg.previousElementSibling.previousElementSibling == null) || !(goalimg.previousElementSibling.previousElementSibling.classList.contains('galimg')) || (allHidden(goalimg.id, 'prev'))) {
+    if ((goalimg.previousElementSibling.previousElementSibling == null) || !(goalimg.previousElementSibling.classList.contains('galimg')) || (allHidden(goalimg.id, 'prev'))) {
       prevbtn.style.display = 'none';
     }
   }
