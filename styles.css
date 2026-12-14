@@ -34,6 +34,16 @@ input[type="text"]{
 }
 
 
+#header_holder {
+    flex-direction: column;
+}
+@media (min-aspect-ratio: 3/2){
+    #header_holder {
+        flex-direction: row;
+    }
+}
+
+
 
 .downloadBtn, a{
     text-decoration: none;
