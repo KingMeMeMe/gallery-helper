@@ -37,9 +37,22 @@ input[type="text"]{
 #header_holder {
     flex-direction: column;
 }
+#entry_gen_container, #tag_gen_container {
+    display:block;
+}
+#gallery_highlight, #tag_highlight {
+    margin:auto;
+    min-width: 95%;
+    width: 95%;
+}
 @media (min-aspect-ratio: 3/2){
     #header_holder {
         flex-direction: row;
+    }
+    #entry_gen_container,#tag_gen_container {
+        display:grid; 
+        grid-template-columns: 1.75fr 1.5fr; 
+        column-gap: 1em;
     }
 }
 
